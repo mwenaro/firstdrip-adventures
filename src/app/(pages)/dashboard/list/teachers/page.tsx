@@ -54,6 +54,8 @@ const columns = [
   },
 ];
 
+import PageLayout from "@/components/u-dashboard/PageLayout";
+
 const TeacherListPage = () => {
   const renderRow = (item: Teacher) => (
     <tr
@@ -97,7 +99,8 @@ const TeacherListPage = () => {
   );
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
+    <PageLayout title="Teachers" breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Teachers" }] }>
+      <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
       {/* TOP */}
       <div className="flex items-center justify-between">
         <h1 className="hidden md:block text-lg font-semibold">All Teachers</h1>
@@ -122,8 +125,9 @@ const TeacherListPage = () => {
       {/* LIST */}
       <Table columns={columns} renderRow={renderRow} data={teachersData} />
       {/* PAGINATION */}
-      <Pagination />
-    </div>
+        <Pagination />
+      </div>
+    </PageLayout>
   );
 };
 

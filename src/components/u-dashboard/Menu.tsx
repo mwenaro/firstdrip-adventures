@@ -25,6 +25,24 @@ const menuItems = [
         visible: ["admin", "teacher"],
       },
       {
+        icon: "/u-dashboard/message.png",
+        label: "Messages",
+        href: "/dashboard/list/messages",
+        visible: ["admin", "teacher"],
+      },
+      {
+        icon: "/u-dashboard/announcement.png",
+        label: "Announcements",
+        href: "/dashboard/list/announcements",
+        visible: ["admin", "teacher"],
+      },
+      {
+        icon: "/u-dashboard/message.png",
+        label: "Leads",
+        href: "/dashboard/leads",
+        visible: ["admin", "teacher"],
+      },
+      {
         icon: "/u-dashboard/teacher.png",
         label: "Payments",
         href: "/dashboard/list/payments",

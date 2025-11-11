@@ -3,10 +3,11 @@
 import { MAIN_NAV_LINKS } from "@/data/nav";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React from "react";
+import React, { useState } from "react";
 
 export const Header = () => {
   const pathname = usePathname(); // Get the current route
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="bg-blue-900 text-white fixed w-full z-50 left-0 top-0">
@@ -57,7 +58,8 @@ export const Header = () => {
         <div className="md:hidden">
           <button
             className="text-white focus:outline-none"
-            onClick={() => toggleMobileMenu()}
+            onClick={() => setMobileOpen((s) => !s)}
+            aria-label="Toggle menu"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -78,12 +80,13 @@ export const Header = () => {
       </div>
 
       {/* Mobile Menu */}
-      <div id="mobileMenu" className="hidden bg-blue-800 text-white">
+      <div className={`${mobileOpen ? "block" : "hidden"} bg-blue-800 text-white`}>
         <nav className="flex flex-col space-y-4 py-4 px-6">
           {MAIN_NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
+              onClick={() => setMobileOpen(false)}
               className={`${
                 link.isCTA
                   ? `px-4 py-2 rounded transition ${
@@ -105,10 +108,4 @@ export const Header = () => {
   );
 };
 
-// Mobile Menu Toggle Logic
-const toggleMobileMenu = () => {
-  const menu = document.getElementById("mobileMenu");
-  if (menu) {
-    menu.classList.toggle("hidden");
-  }
-};
+// (legacy DOM toggle removed)

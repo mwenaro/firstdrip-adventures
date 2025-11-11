@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageLayout from "@/components/u-dashboard/PageLayout";
 
 interface Payment {
   _id: string;
@@ -47,8 +48,9 @@ export default function PaymentPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-8">Payment Dashboard</h1>
+    <PageLayout title="Payments" breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Payments" }] }>
+      <div className="container mx-auto px-4 py-8">
+        <h1 className="text-3xl font-bold mb-8">Payment Dashboard</h1>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
@@ -130,9 +132,10 @@ export default function PaymentPage() {
         </table>
       </div>
 
-      <div className="mt-4 text-sm text-gray-500">
-        Showing {payments.length} payments
+        <div className="mt-4 text-sm text-gray-500">
+          Showing {payments.length} payments
+        </div>
       </div>
-    </div>
+    </PageLayout>
   );
 }

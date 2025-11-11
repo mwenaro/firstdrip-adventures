@@ -14,9 +14,20 @@ function getDbURI(dbname: string) {
   const MONGO_DB_URI_DEV = `mongodb://127.0.0.1:27017/${dbname}?retryWrites=true&w=majority`;
   const LIVE_URI = `mongodb+srv://${user}:${pwd}@cluster0.2f29nts.mongodb.net/${dbname}?retryWrites=true&w=majority`;
   const ENV = process.env.NODE_ENV || "development";
+  // Use local MongoDB when not in production to avoid attempting Atlas auth during local development.
+  if (ENV === "production") {
+    return LIVE_URI;
+  }
 
-  if (1 !== 1) return ENV === "production" ? LIVE_URI : MONGO_DB_URI_DEV;
-  return LIVE_URI;
+  return MONGO_DB_URI_DEV;
+}
+
+function maskUri(uri: string) {
+  try {
+    return uri.replace(/:(.*)@/, ':***@');
+  } catch (e) {
+    return uri;
+  }
 }
 
 export async function dbCon() {
@@ -25,6 +36,10 @@ export async function dbCon() {
   const MONGO_DB_URI = getDbURI(dbName);
 
   try {
+    // Log which URI type is being used (mask sensitive info)
+    const masked = maskUri(MONGO_DB_URI);
+    console.log("Attempting MongoDB connection using:", masked);
+
     await mongoose.connect(MONGO_DB_URI);
     console.log("MongoDB connected successfully");
   } catch (error) {

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import Calendar from "react-calendar";
+import ClientOnly from "../ui/ClientOnly";
+// @ts-ignore - importing calendar CSS as side-effect for global styles
 import "react-calendar/dist/Calendar.css";
 
 type ValuePiece = Date | null;
@@ -36,7 +38,10 @@ const EventCalendar = () => {
 
   return (
     <div className="bg-white p-4 rounded-md">
-      <Calendar onChange={onChange} value={value} />
+      {/* Render calendar only on client to avoid SSR/client locale mismatch */}
+      <ClientOnly fallback={<div className="h-64" aria-hidden="true" />}>
+        <Calendar onChange={onChange} value={value} locale={typeof navigator !== "undefined" ? navigator.language : "en-US"} />
+      </ClientOnly>
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold my-4">Events</h1>
         <Image src="/u-dashboard/moreDark.png" alt="" width={20} height={20} />

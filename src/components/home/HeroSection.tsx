@@ -3,6 +3,9 @@ import { Button } from "../ui/button";
 import { SparklesText } from "../ui/sparkles-text";
 import { MyShimmerButton } from "../custom/MyShimmerButton";
 import Link from "next/link";
+import { LeadCapture } from "@/components/home/LeadCapture";
+import { HeroSearch } from "@/components/home/HeroSearch";
+import { SocialProof } from "@/components/home/SocialProof";
 
 export const HeroSection: React.FC = () => {
   return (
@@ -56,6 +59,29 @@ export const HeroSection: React.FC = () => {
                 Book Now
               </Button>
             </Link>
+          </div>
+
+          {/* Search mini-form */}
+          <div className="mt-6">
+            <HeroSearch />
+          </div>
+
+          {/* Inline Lead Capture (small form for quick conversion) */}
+          <div className="mt-6">
+            <LeadCapture />
+          </div>
+
+          {/* Trust badges */}
+          <div className="mt-6 flex items-center justify-center gap-6">
+            <div className="px-3 py-2 bg-white rounded shadow-sm text-sm font-medium">
+              Trusted Local Guides
+            </div>
+            <div className="px-3 py-2 bg-white rounded shadow-sm text-sm font-medium">
+              Flexible Bookings
+            </div>
+            <div className="px-3 py-2 bg-white rounded shadow-sm text-sm font-medium">
+              Secure Payments
+            </div>
           </div>
         </div>
       </div>

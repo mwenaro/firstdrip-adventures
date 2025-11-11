@@ -4,6 +4,8 @@ import "./globals.css";
 import { FloatingWhatsAppButton } from "@/components/custom/FloatingWhatsAppButton";
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
+import { ToastProvider } from "@/components/ui/ToastProvider";
+import { StickyCTA } from "@/components/ui/StickyCTA";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -78,9 +80,12 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
       >
         <Header />
-        <main className="min-h-screen w-full ">{children}
-          <FloatingWhatsAppButton />
-        </main>
+        <ToastProvider>
+          <main className="min-h-screen w-full ">{children}
+            <FloatingWhatsAppButton />
+          </main>
+          <StickyCTA />
+        </ToastProvider>
         <Footer />
       </body>
     </html>

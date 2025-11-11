@@ -1,15 +1,17 @@
 
 import Announcements from "@/components/u-dashboard/Announcements";
-import BigCalendar from "@/components/u-dashboard/BigCalender";
+import BigCalendarClient from "@/components/u-dashboard/BigCalendarClient";
 import FormModal from "@/components/u-dashboard/FormModal";
 import Performance from "@/components/u-dashboard/Performance";
 import { role } from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
+import PageLayout from "@/components/u-dashboard/PageLayout";
 
 const SingleTeacherPage = () => {
   return (
-    <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
+    <PageLayout title="Teacher" breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Teachers", href: "/dashboard/list/teachers" }, { label: "Teacher" }] }>
+      <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
       {/* LEFT */}
       <div className="w-full xl:w-2/3">
         {/* TOP */}
@@ -133,7 +135,7 @@ const SingleTeacherPage = () => {
         {/* BOTTOM */}
         <div className="mt-4 bg-white rounded-md p-4 h-[800px]">
           <h1>Teacher&apos;s Schedule</h1>
-          <BigCalendar />
+          <BigCalendarClient />
         </div>
       </div>
       {/* RIGHT */}
@@ -161,7 +163,8 @@ const SingleTeacherPage = () => {
         <Performance />
         <Announcements />
       </div>
-    </div>
+      </div>
+    </PageLayout>
   );
 };
 
