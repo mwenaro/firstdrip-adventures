@@ -1,34 +1,50 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/ToastProvider";
 
 export const LeadCapture: React.FC = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [loading, setLoading] = useState(false);
+  const toast = useToast();
+
+  // capture utm params once on mount
+  const [utm, setUtm] = useState<{ utm_source?: string; utm_campaign?: string }>({});
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      setUtm({ utm_source: params.get("utm_source") || undefined, utm_campaign: params.get("utm_campaign") || undefined });
+    } catch (e) {
+      // ignore in SSR
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setStatus("loading");
+    if (!email) return toast.addToast("Please enter a valid email", "error");
+    setLoading(true);
     try {
+      const payload = { name, email, source: "hero-lead", ...utm };
       const res = await fetch("/api/v1/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email }),
+        body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error("Failed to submit");
-      setStatus("success");
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body?.error || "Failed to submit");
+      }
       setName("");
       setEmail("");
-      // auto-hide success after 4s
-      setTimeout(() => setStatus("idle"), 4000);
-    } catch (err) {
+      toast.addToast("Thanks — we\'ll send special offers to your email.", "success");
+    } catch (err: any) {
       // eslint-disable-next-line no-console
       console.error(err);
-      setStatus("error");
-      setTimeout(() => setStatus("idle"), 4000);
+      toast.addToast("Unable to sign you up. Please try again later.", "error");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -50,21 +66,9 @@ export const LeadCapture: React.FC = () => {
         required
         type="email"
       />
-      <Button type="submit" className="whitespace-nowrap bg-yellow-500 hover:bg-yellow-600">
-        {status === "loading" ? "Sending..." : status === "success" ? "Sent" : "Get Offers"}
+      <Button type="submit" className="whitespace-nowrap bg-yellow-500 hover:bg-yellow-600" disabled={loading}>
+        {loading ? "Sending..." : "Get Offers"}
       </Button>
-
-      {status === "error" && (
-        <p className="text-red-500 text-sm mt-2">Unable to sign you up. Please try again later.</p>
-      )}
-
-      {status === "success" && (
-        <div className="mt-3 w-full text-center">
-          <div className="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full shadow-sm">
-            Thanks — we&apos;ll send special offers to your email.
-          </div>
-        </div>
-      )}
     </form>
   );
 };
