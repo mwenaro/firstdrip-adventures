@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { leadSchema } from "@/schemas/leadSchema";
 import { dbConnect } from "@/libs/mongoose/dbCon";
 import { Lead } from "@/models/Lead";
@@ -17,6 +16,12 @@ export async function POST(req: Request) {
 
     // connect to DB
     await dbConnect();
+
+    // Prevent duplicate leads by email
+    const existing = await Lead.findOne({ email });
+    if (existing) {
+      return NextResponse.json({ ok: false, error: "Lead already exists" }, { status: 409 });
+    }
 
     const newLead = await Lead.create({ name: name || "", email, source, utm_source, utm_campaign, meta });
 
