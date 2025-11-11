@@ -1,6 +1,7 @@
 
 import Announcements from "@/components/u-dashboard/Announcements";
-import BigCalendar from "@/components/u-dashboard/BigCalender";
+import dynamic from "next/dynamic";
+const BigCalendar = dynamic(() => import("@/components/u-dashboard/BigCalender"), { ssr: false });
 import FormModal from "@/components/u-dashboard/FormModal";
 import Performance from "@/components/u-dashboard/Performance";
 import { role } from "@/lib/data";
