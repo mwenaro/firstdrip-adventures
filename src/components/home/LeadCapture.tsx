@@ -16,7 +16,7 @@ export const LeadCapture: React.FC = () => {
     try {
       const params = new URLSearchParams(window.location.search);
       setUtm({ utm_source: params.get("utm_source") || undefined, utm_campaign: params.get("utm_campaign") || undefined });
-    } catch (e) {
+    } catch {
       // ignore in SSR
     }
   }, []);
@@ -40,7 +40,6 @@ export const LeadCapture: React.FC = () => {
       setEmail("");
       toast.addToast("Thanks — we\'ll send special offers to your email.", "success");
     } catch (err: any) {
-      // eslint-disable-next-line no-console
       console.error(err);
       toast.addToast("Unable to sign you up. Please try again later.", "error");
     } finally {

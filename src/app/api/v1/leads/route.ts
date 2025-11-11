@@ -31,7 +31,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true, id: newLead._id }, { status: 201 });
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.error("Error handling lead:", err);
     return NextResponse.json({ ok: false, error: "Internal server error" }, { status: 500 });
   }
