@@ -1,17 +1,25 @@
 import { NextResponse } from "next/server";
+import { dbConnect } from "@/libs/mongoose/dbCon";
+import { Lead } from "@/models/Lead";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    // TODO: validate and persist lead to DB or third-party service
-    // For now: log and return success — server-side logs will capture leads.
-    // eslint-disable-next-line no-console
-    console.log("Lead received:", body);
+    const { name, email } = body || {};
 
-    return NextResponse.json({ ok: true }, { status: 200 });
+    if (!email) {
+      return NextResponse.json({ ok: false, error: "Email is required" }, { status: 400 });
+    }
+
+    // connect to DB
+    await dbConnect();
+
+    const newLead = await Lead.create({ name: name || "", email });
+
+    return NextResponse.json({ ok: true, id: newLead._id }, { status: 201 });
   } catch (err) {
     // eslint-disable-next-line no-console
     console.error("Error handling lead:", err);
-    return NextResponse.json({ ok: false, error: "Invalid payload" }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Internal server error" }, { status: 500 });
   }
 }
