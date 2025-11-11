@@ -6,10 +6,12 @@ import Performance from "@/components/u-dashboard/Performance";
 import { role } from "@/lib/data";
 import Image from "next/image";
 import Link from "next/link";
+import PageLayout from "@/components/u-dashboard/PageLayout";
 
 const SingleTeacherPage = () => {
   return (
-    <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
+    <PageLayout title="Teacher" breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Teachers", href: "/dashboard/list/teachers" }, { label: "Teacher" }] }>
+      <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
       {/* LEFT */}
       <div className="w-full xl:w-2/3">
         {/* TOP */}
@@ -161,7 +163,8 @@ const SingleTeacherPage = () => {
         <Performance />
         <Announcements />
       </div>
-    </div>
+      </div>
+    </PageLayout>
   );
 };
 

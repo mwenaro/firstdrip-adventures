@@ -4,10 +4,12 @@ import BigCalendarClient from "@/components/u-dashboard/BigCalendarClient";
 import Performance from "@/components/u-dashboard/Performance";
 import Image from "next/image";
 import Link from "next/link";
+import PageLayout from "@/components/u-dashboard/PageLayout";
 
 const SingleStudentPage = () => {
   return (
-    <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
+    <PageLayout title="Student" breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Students", href: "/dashboard/list/students" }, { label: "Student" }] }>
+      <div className="flex-1 p-4 flex flex-col gap-4 xl:flex-row">
       {/* LEFT */}
       <div className="w-full xl:w-2/3">
         {/* TOP */}
@@ -139,7 +141,8 @@ const SingleStudentPage = () => {
         <Performance />
         <Announcements />
       </div>
-    </div>
+      </div>
+    </PageLayout>
   );
 };
 

@@ -4,11 +4,13 @@ import CountChart from "@/components/u-dashboard/CountChart";
 import EventCalendar from "@/components/u-dashboard/EventCalendar";
 import FinanceChart from "@/components/u-dashboard/FinanceChart";
 import UserCard from "@/components/u-dashboard/UserCard";
+import PageLayout from "@/components/u-dashboard/PageLayout";
 
 
 const AdminPage = () => {
   return (
-    <div className="p-4 flex gap-4 flex-col md:flex-row">
+    <PageLayout title="Dashboard" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Dashboard" }] }>
+      <div className="p-4 flex gap-4 flex-col md:flex-row">
       {/* LEFT */}
       <div className="w-full lg:w-2/3 flex flex-col gap-8">
         {/* USER CARDS */}
@@ -39,7 +41,8 @@ const AdminPage = () => {
         <EventCalendar />
         <Announcements/>
       </div>
-    </div>
+      </div>
+    </PageLayout>
   );
 };
 

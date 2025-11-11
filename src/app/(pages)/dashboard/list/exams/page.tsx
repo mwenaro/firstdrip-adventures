@@ -38,6 +38,8 @@ const columns = [
   },
 ];
 
+import PageLayout from "@/components/u-dashboard/PageLayout";
+
 const ExamListPage = () => {
   const renderRow = (item: Exam) => (
     <tr
@@ -62,7 +64,8 @@ const ExamListPage = () => {
   );
 
   return (
-    <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
+    <PageLayout title="Exams" breadcrumbs={[{ label: "Dashboard", href: "/dashboard" }, { label: "Exams" }] }>
+      <div className="bg-white p-4 rounded-md flex-1 m-4 mt-0">
       {/* TOP */}
       <div className="flex items-center justify-between">
         <h1 className="hidden md:block text-lg font-semibold">All Exams</h1>
@@ -82,8 +85,9 @@ const ExamListPage = () => {
       {/* LIST */}
       <Table columns={columns} renderRow={renderRow} data={examsData} />
       {/* PAGINATION */}
-      <Pagination />
-    </div>
+        <Pagination />
+      </div>
+    </PageLayout>
   );
 };
 
