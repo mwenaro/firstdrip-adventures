@@ -1,6 +1,5 @@
 import Announcements from "@/components/u-dashboard/Announcements";
-import dynamic from "next/dynamic";
-const BigCalendar = dynamic(() => import("@/components/u-dashboard/BigCalender"), { ssr: false });
+import BigCalendarClient from "@/components/u-dashboard/BigCalendarClient";
 
 
 const ParentPage = () => {
@@ -10,7 +9,7 @@ const ParentPage = () => {
       <div className="w-full xl:w-2/3">
         <div className="h-full bg-white p-4 rounded-md">
           <h1 className="text-xl font-semibold">Schedule (John Doe)</h1>
-          <BigCalendar />
+          <BigCalendarClient />
         </div>
       </div>
       {/* RIGHT */}

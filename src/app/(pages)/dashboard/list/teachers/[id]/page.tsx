@@ -1,7 +1,6 @@
 
 import Announcements from "@/components/u-dashboard/Announcements";
-import dynamic from "next/dynamic";
-const BigCalendar = dynamic(() => import("@/components/u-dashboard/BigCalender"), { ssr: false });
+import BigCalendarClient from "@/components/u-dashboard/BigCalendarClient";
 import FormModal from "@/components/u-dashboard/FormModal";
 import Performance from "@/components/u-dashboard/Performance";
 import { role } from "@/lib/data";
@@ -134,7 +133,7 @@ const SingleTeacherPage = () => {
         {/* BOTTOM */}
         <div className="mt-4 bg-white rounded-md p-4 h-[800px]">
           <h1>Teacher&apos;s Schedule</h1>
-          <BigCalendar />
+          <BigCalendarClient />
         </div>
       </div>
       {/* RIGHT */}
