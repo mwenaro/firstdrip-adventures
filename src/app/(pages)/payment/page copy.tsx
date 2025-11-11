@@ -58,43 +58,61 @@ export default function PaymentPage() {
     }
   };
 
-  const createPaymentIntent = async () => {
-    if (!bookingId || !customerEmail) {
-      setError("Missing bookingId or customerEmail in URL");
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const amount = +getAmountToPay();
-      if (amount < 10) throw new Error("Minimum amount is $10");
-
-      const response = await fetch("/api/v1/payment/client-secret", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          bookingId,
-          customerEmail,
-          amount,
-          currency: "usd",
-          paymentType,
-        }),
-      });
-
-      if (!response.ok) throw new Error("Failed to create payment intent");
-
-      const data = await response.json();
-      setClientSecret(data.clientSecret);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error occurred");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    createPaymentIntent();
-  }, [paymentType, customAmount, createPaymentIntent]);
+    // createPaymentIntent moved inside effect to avoid changing dependencies
+    async function createPaymentIntentInside() {
+      if (!bookingId || !customerEmail) {
+        setError("Missing bookingId or customerEmail in URL");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        let amount = totalAmount;
+        switch (paymentType) {
+          case "25":
+            amount = +totalAmount * 0.25;
+            break;
+          case "50":
+            amount = +totalAmount * 0.5;
+            break;
+          case "75":
+            amount = +totalAmount * 0.75;
+            break;
+          case "custom":
+            amount = customAmount;
+            break;
+          default:
+            amount = totalAmount;
+        }
+
+        if (amount < 10) throw new Error("Minimum amount is $10");
+
+        const response = await fetch("/api/v1/payment/client-secret", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            bookingId,
+            customerEmail,
+            amount,
+            currency: "usd",
+            paymentType,
+          }),
+        });
+
+        if (!response.ok) throw new Error("Failed to create payment intent");
+
+        const data = await response.json();
+        setClientSecret(data.clientSecret);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Unknown error occurred");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    createPaymentIntentInside();
+  }, [paymentType, customAmount, bookingId, customerEmail, totalAmount]);
 
   return (
     <div className="max-w-2xl mx-auto p-6">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Calendar from "react-calendar";
 import ClientOnly from "../ui/ClientOnly";
-// @ts-ignore - importing calendar CSS as side-effect for global styles
+// @ts-expect-error - importing calendar CSS as side-effect for global styles
 import "react-calendar/dist/Calendar.css";
 
 type ValuePiece = Date | null;

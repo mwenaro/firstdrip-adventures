@@ -5,7 +5,6 @@ import { MyShimmerButton } from "../custom/MyShimmerButton";
 import Link from "next/link";
 import { LeadCapture } from "@/components/home/LeadCapture";
 import { HeroSearch } from "@/components/home/HeroSearch";
-import { SocialProof } from "@/components/home/SocialProof";
 
 export const HeroSection: React.FC = () => {
   return (

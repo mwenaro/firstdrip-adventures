@@ -1,26 +1,24 @@
-import { Button } from "../ui/button";
+import React from "react";
 
-const Pagination = () => {
-  return (
-    <div className="p-4 flex items-center justify-between text-gray-500">
-      <Button
-        disabled
-        className="py-2 px-4 rounded-md bg-slate-200 text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        Prev
-      </Button>
-      <div className="flex items-center gap-2 text-sm">
-        <Button className="px-2 rounded-sm bg-lamaSky">1</Button>
-        <Button className="px-2 rounded-sm ">2</Button>
-        <Button className="px-2 rounded-sm ">3</Button>
-        ...
-        <Button className="px-2 rounded-sm ">10</Button>
-      </div>
-      <Button className="py-2 px-4 rounded-md bg-slate-200 text-xs font-semibold disabled:opacity-50 disabled:cursor-not-allowed">
-        Next
-      </Button>
-    </div>
-  );
+type Props = {
+  page: number;
+  total: number;
+  perPage: number;
+  onPageChange: (n: number) => void;
 };
+
+const Pagination: React.FC<Props> = ({ page, total, perPage, onPageChange }) => {
+  const totalPages = Math.max(1, Math.ceil(total / perPage));
+  return (
+    <div className="p-4 flex items-center justify-between">
+      <div className="text-sm text-gray-500">Showing {(page-1)*perPage+1} to {Math.min(page*perPage, total)} of {total} items</div>
+      <div className="flex items-center gap-2">
+        <button onClick={() => onPageChange(Math.max(1, page-1))} disabled={page===1} className="px-2 py-1 border rounded disabled:opacity-50">Previous</button>
+        <div className="text-sm">Page {page} / {totalPages}</div>
+        <button onClick={() => onPageChange(page < totalPages ? page+1 : page)} disabled={page>=totalPages} className="px-2 py-1 border rounded disabled:opacity-50">Next</button>
+      </div>
+    </div>
+  )
+}
 
 export default Pagination;

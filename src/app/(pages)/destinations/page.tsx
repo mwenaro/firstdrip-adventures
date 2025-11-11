@@ -1,6 +1,23 @@
 import { TouristDestinationCard } from "@/components/custom/TouristDestinationCard";
 import { kenyaTouristDestinations } from "@/data/touristDestinations";
 
+export const metadata = {
+  title: 'Destinations — FirstDrip Adventures',
+  description: 'Discover top tourist destinations in Kenya including Masai Mara, Amboseli and Lake Nakuru. Find travel guides and suggested itineraries.',
+  openGraph: {
+    title: 'Destinations — FirstDrip Adventures',
+    description: 'Discover top tourist destinations in Kenya including Masai Mara, Amboseli and Lake Nakuru. Find travel guides and suggested itineraries.',
+    url: 'https://firstdripadventures.vercel.app/destinations',
+    images: [{ url: 'https://firstdripadventures.vercel.app/og-image.jpg', width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Destinations — FirstDrip Adventures',
+    description: 'Discover top tourist destinations in Kenya including Masai Mara, Amboseli and Lake Nakuru. Find travel guides and suggested itineraries.',
+    images: ['https://firstdripadventures.vercel.app/og-image.jpg'],
+  },
+}
+
 export default function DestinationsPage() {
   return (
     <>

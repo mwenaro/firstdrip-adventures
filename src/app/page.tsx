@@ -27,3 +27,31 @@ export default function HomePage() {
     </div>
   );
 }
+
+export const metadata = {
+  title: 'FirstDrip Adventures — Safaris & Tours in Kenya',
+  description: 'Explore curated safari packages, tours, and destinations across Kenya. Book safaris, beach escapes and adventure trips with local guides and local expertise.',
+  openGraph: {
+    title: 'FirstDrip Adventures — Safaris & Tours in Kenya',
+    description:
+      'Explore curated safari packages, tours, and destinations across Kenya. Book safaris, beach escapes and adventure trips with local guides and local expertise.',
+    url: 'https://firstdripadventures.vercel.app',
+    siteName: 'FirstDrip Adventures',
+    images: [
+      {
+        url: 'https://firstdripadventures.vercel.app/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'FirstDrip Adventures',
+      },
+    ],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FirstDrip Adventures — Safaris & Tours in Kenya',
+    description:
+      'Explore curated safari packages, tours, and destinations across Kenya. Book safaris, beach escapes and adventure trips with local guides and local expertise.',
+    images: ['https://firstdripadventures.vercel.app/og-image.jpg'],
+  },
+};

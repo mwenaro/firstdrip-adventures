@@ -25,7 +25,7 @@ function getDbURI(dbname: string) {
 function maskUri(uri: string) {
   try {
     return uri.replace(/:(.*)@/, ':***@');
-  } catch (e) {
+  } catch {
     return uri;
   }
 }
