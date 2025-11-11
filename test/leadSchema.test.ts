@@ -1,5 +1,5 @@
 import { strict as assert } from "assert";
-import { leadSchema } from "@/app/api/v1/leads/route";
+import { leadSchema } from "@/schemas/leadSchema";
 
 // Simple tests for the lead schema validation
 function testValidPayload() {
@@ -17,7 +17,6 @@ function testInvalidPayload() {
 function run() {
   testValidPayload();
   testInvalidPayload();
-  // eslint-disable-next-line no-console
   console.log("leadSchema tests passed");
 }
 

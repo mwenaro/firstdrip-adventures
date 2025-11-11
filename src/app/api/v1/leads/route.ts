@@ -1,17 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { leadSchema } from "@/schemas/leadSchema";
 import { dbConnect } from "@/libs/mongoose/dbCon";
 import { Lead } from "@/models/Lead";
-
-// Validation schema for incoming leads
-export const leadSchema = z.object({
-  name: z.string().max(100).optional(),
-  email: z.string().email(),
-  source: z.string().max(100).optional(),
-  utm_source: z.string().max(200).optional(),
-  utm_campaign: z.string().max(200).optional(),
-  meta: z.record(z.any()).optional(),
-});
 
 export async function POST(req: Request) {
   try {
