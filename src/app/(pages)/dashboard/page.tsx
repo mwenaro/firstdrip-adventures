@@ -5,6 +5,7 @@ import CountChart from "@/components/u-dashboard/CountChart";
 import EventCalendar from "@/components/u-dashboard/EventCalendar";
 import FinanceChart from "@/components/u-dashboard/FinanceChart";
 import UserCard from "@/components/u-dashboard/UserCard";
+import LeadsWidget from "@/components/u-dashboard/LeadsWidget";
 import { useMessageStore } from "@/lib/stores/messageStore";
 import { useTourBookingStore } from "@/lib/stores/tourBookingStore";
 
@@ -31,6 +32,7 @@ const AdminPage = () => {
           <UserCard type="booking" num={tourBookings.length || 0} />
           <UserCard type="message" num={messages.length || 0} />
           <UserCard type="staff" />
+          <LeadsWidget />
         </div>
         {/* MIDDLE CHARTS */}
         <div className="flex gap-4 flex-col lg:flex-row">

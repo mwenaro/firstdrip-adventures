@@ -3,6 +3,7 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 export interface ILead extends Document {
   name?: string;
   email: string;
+  opt_in?: boolean;
   source?: string;
   utm_source?: string;
   utm_campaign?: string;
@@ -15,6 +16,7 @@ const LeadSchema: Schema = new Schema<ILead>(
   {
     name: { type: String, required: false, trim: true },
     email: { type: String, required: true, trim: true, lowercase: true },
+  opt_in: { type: Boolean, required: false, default: false },
     source: { type: String, required: false },
     utm_source: { type: String, required: false },
     utm_campaign: { type: String, required: false },

@@ -8,6 +8,7 @@ export const LeadCapture: React.FC = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
+  const [optIn, setOptIn] = useState(true);
   const toast = useToast();
 
   // capture utm params once on mount
@@ -26,7 +27,7 @@ export const LeadCapture: React.FC = () => {
     if (!email) return toast.addToast("Please enter a valid email", "error");
     setLoading(true);
     try {
-      const payload = { name, email, source: "hero-lead", ...utm };
+      const payload = { name, email, source: "hero-lead", opt_in: !!optIn, ...utm };
       const res = await fetch("/api/v1/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -68,6 +69,10 @@ export const LeadCapture: React.FC = () => {
       <Button type="submit" className="whitespace-nowrap bg-yellow-500 hover:bg-yellow-600" disabled={loading}>
         {loading ? "Sending..." : "Get Offers"}
       </Button>
+      <label className="flex items-center gap-2 text-sm text-slate-600 mt-2 sm:mt-0">
+        <input type="checkbox" checked={optIn} onChange={(e) => setOptIn(e.target.checked)} />
+        Subscribe to our emails and offers
+      </label>
     </form>
   );
 };
