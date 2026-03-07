@@ -1,5 +1,7 @@
+"use client";
+
 import { TouristDestination } from "@/data/touristDestinations";
-import { PlayCircle, ImageIcon, MapPin } from "lucide-react";
+import { PlayCircle, ImageIcon, MapPin, Sparkles } from "lucide-react";
 import { MagicCard } from "../ui/magic-card";
 import {
   Card,
@@ -11,60 +13,115 @@ import {
 } from "../ui/card";
 import { Button } from "../ui/button";
 import Image from "next/image";
+import { motion } from "motion/react";
 
 interface TouristDestinationCardProps {
   destination: TouristDestination;
 }
 
+const fallbackImages = [
+  "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2068&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1547471080-7cb2ac647081?q=80&w=2065&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?q=80&w=2071&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1493962853295-0fd70327578a?q=80&w=2070&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=2070&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=2072&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1534133499103-bede546193b2?q=80&w=2072&auto=format&fit=crop",
+];
+
 export const TouristDestinationCard: React.FC<TouristDestinationCardProps> = ({
   destination,
 }) => {
+  // Simple hash to consistently pick an image based on destination name
+  const hash = destination.name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const mainImage = destination.images[0] || fallbackImages[hash % fallbackImages.length];
+  
+  const galleryImages = destination.images.length > 1 
+    ? destination.images.slice(1, 4) 
+    : [
+        fallbackImages[(hash + 1) % fallbackImages.length],
+        fallbackImages[(hash + 2) % fallbackImages.length],
+        fallbackImages[(hash + 3) % fallbackImages.length],
+      ];
+
   return (
-    <MagicCard>
-      <Card className="border rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
-        <CardHeader>
-          <CardTitle className="text-xl font-bold">
+    <motion.div
+      whileHover={{ y: -8 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="h-full"
+    >
+      <MagicCard 
+        className="group h-full flex flex-col bg-card/40 backdrop-blur-sm border-border/50 overflow-hidden rounded-[32px] shadow-xl hover:shadow-2xl transition-all duration-700"
+        gradientColor="rgba(var(--accent-rgb), 0.05)"
+      >
+        {/* Header Image Section */}
+        <div className="relative h-64 overflow-hidden">
+          <Image
+            src={mainImage}
+            alt={destination.name}
+            fill
+            className="object-cover transition-transform duration-1000 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+          
+          <div className="absolute top-6 left-6 flex gap-2">
+            <div className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5">
+              <MapPin className="w-3 h-3 text-accent" />
+              {destination.location}
+            </div>
+          </div>
+
+          {destination.highlight && (
+            <div className="absolute bottom-6 left-6 right-6">
+              <span className="text-accent text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-1.5 mb-1">
+                <Sparkles className="w-3 h-3" />
+                Highlight
+              </span>
+              <p className="text-white text-sm font-medium line-clamp-1">
+                {destination.highlight}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <CardHeader className="p-8 pb-4">
+          <CardTitle className="text-2xl font-display font-bold text-foreground group-hover:text-accent transition-colors">
             {destination.name}
           </CardTitle>
-          <CardDescription className="flex items-center gap-2 text-sm text-gray-600">
-            <MapPin className="w-4 h-4" />
-            {destination.location}
-          </CardDescription>
         </CardHeader>
-        <CardContent>
-          <p className="text-gray-700 mb-4">{destination.description}</p>
-          <p className="text-sm font-semibold text-blue-600 mb-4">
-            {destination.highlight}
+
+        <CardContent className="px-8 flex-grow">
+          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 italic font-light">
+            &ldquo;{destination.description}&rdquo;
           </p>
-          <div className="grid grid-cols-2 gap-4">
-            {destination.images.map((image, index) => (
-              <div key={index} className="relative aspect-w-16 aspect-h-9">
+          
+          {/* Mini Gallery */}
+          <div className="grid grid-cols-3 gap-2 mt-6">
+            {galleryImages.map((image, index) => (
+              <div key={index} className="relative aspect-square rounded-2xl overflow-hidden border border-border/50">
                 <Image
-                  width={100}
-                  height={100}
+                  fill
                   src={image}
-                  alt={`${destination.name} Image ${index + 1}`}
-                  className="rounded-lg object-cover"
+                  alt={`${destination.name} thumbnail ${index + 1}`}
+                  className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
                 />
-                <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 opacity-0 hover:opacity-100 transition-opacity duration-300">
-                  <ImageIcon className="w-8 h-8 text-white" />
-                </div>
               </div>
             ))}
           </div>
-          {destination.videos.length > 0 && (
-            <div className="mt-4">
-              <Button variant="outline" className="w-full">
-                <PlayCircle className="w-4 h-4 mr-2" />
-                Watch Video
-              </Button>
-            </div>
-          )}
         </CardContent>
-        <CardFooter className="flex justify-end">
-          <Button variant="default">Learn More</Button>
+
+        <CardFooter className="p-8 pt-4 flex items-center justify-between gap-4">
+          {destination.videos.length > 0 && (
+            <Button variant="ghost" size="sm" className="rounded-full text-accent hover:text-accent hover:bg-accent/10 transition-colors">
+              <PlayCircle className="w-4 h-4 mr-2" />
+              Visual Tour
+            </Button>
+          )}
+          <Button variant="outline" className="ml-auto rounded-full px-6 border-accent/20 text-accent hover:bg-accent hover:text-white transition-all text-[10px] font-black uppercase tracking-widest">
+            Explore Details
+          </Button>
         </CardFooter>
-      </Card>
-    </MagicCard>
+      </MagicCard>
+    </motion.div>
   );
 };
