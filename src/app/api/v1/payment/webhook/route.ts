@@ -3,7 +3,7 @@ import { stripe } from "@/lib/stripe";
 import { dbCon } from "@/libs/mongoose/dbCon";
 import { NextResponse } from "next/server";
 import { PaymentMethod } from "@/types/tour"; // Assuming enum exists
-import { TourPaymentService } from "@/contollers/TourPaymentService";
+import { TourPaymentService } from "@/controllers/TourPaymentService";
 import Stripe from "stripe";
 import { TourBooking } from "@/models/TourBooking";
 import { generateUserTourPaymentConfirmation } from "@/libs/nodemailer/email-templates-generators";

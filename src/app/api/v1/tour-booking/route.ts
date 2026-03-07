@@ -1,8 +1,8 @@
 import { dbCon } from "@/libs/mongoose/dbCon";
 import {
   generateAdminBookingNotificationTemplate,
-  generateUserBookingConfirmationTemplate,
-} from "@/libs/nodemailer/email-templates-generators copy";
+  generateUserBookingConfirmationTemplate1,
+} from "@/libs/nodemailer/email-templates-generators";
 
 import { sendTestEmail } from "@/libs/nodemailer/gmail2";
 import { TourBooking } from "@/models/TourBooking";
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
         body,
         url
       );
-      const userEmailBody = generateUserBookingConfirmationTemplate(
+      const userEmailBody = generateUserBookingConfirmationTemplate1(
         name,
         bookingDate,
         body
