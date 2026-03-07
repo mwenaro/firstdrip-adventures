@@ -163,7 +163,7 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
           
           <div className="w-full space-y-4">
             <Link href="/booking" className="block w-full">
-              <Button className="w-full h-16 rounded-full bg-accent text-white dark:text-accent-foreground hover:bg-foreground hover:text-white transition-all text-sm font-bold uppercase tracking-[0.2em] shadow-xl hover:shadow-accent/20">
+              <Button className="w-full h-16 rounded-full bg-accent text-accent-foreground hover:bg-foreground hover:text-white transition-all text-sm font-bold uppercase tracking-[0.2em] shadow-xl hover:shadow-accent/20">
                 Book This Journey
               </Button>
             </Link>

@@ -9,7 +9,7 @@ import Link from "next/link";
 
 export default function TourPackagesPage() {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background-alt">
       {/* Cinematic Hero Section */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-[url('/revamp/serengeti.png')] bg-cover bg-center bg-no-repeat">
@@ -56,7 +56,7 @@ export default function TourPackagesPage() {
       </section>
 
       {/* Custom Itinerary CTA */}
-      <section className="py-24 bg-muted/30 relative overflow-hidden">
+      <section className="py-24 bg-background-alt relative overflow-hidden">
         <div className="container mx-auto px-6 text-center relative z-10">
           <div className="max-w-3xl mx-auto space-y-8">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-black uppercase tracking-widest">

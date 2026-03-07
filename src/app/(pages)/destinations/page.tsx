@@ -68,7 +68,7 @@ export default function DestinationsPage() {
       </section>
 
       {/* Tailored Advice Section */}
-      <section className="py-24 bg-muted/20 relative border-t border-border/50">
+      <section className="py-24 bg-background-alt relative border-t border-border/50">
         <div className="container mx-auto px-6">
           <div className="bg-card/40 backdrop-blur-xl border border-border/50 rounded-[40px] p-12 md:p-20 relative overflow-hidden text-center">
             <div className="max-w-2xl mx-auto space-y-8 relative z-10">
