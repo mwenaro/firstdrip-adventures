@@ -1,19 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { FloatingWhatsAppButton } from "@/components/custom/FloatingWhatsAppButton";
 import { Header } from "@/components/home/Header";
 import { Footer } from "@/components/home/Footer";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { StickyCTA } from "@/components/ui/StickyCTA";
+import { ThemeProvider } from "next-themes";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fontDisplay = Cormorant_Garamond({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fontBody = DM_Sans({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const fontMono = Geist_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
@@ -36,7 +44,6 @@ export const metadata: Metadata = {
   authors: [{ name: "FirstDrip Adventures Team", url: "https://firstdripadventures.vercel.app" }],
   creator: "FirstDrip Adventures",
   publisher: "FirstDrip Adventures",
-  viewport: "width=device-width, initial-scale=1",
   robots: "index, follow",
   openGraph: {
     title: "FirstDrip Adventures - Explore East Africa's Hidden Gems",
@@ -69,24 +76,34 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
+        className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} antialiased relative`}
       >
-        <Header />
-        <ToastProvider>
-          <main className="min-h-screen w-full ">{children}
-            <FloatingWhatsAppButton />
-          </main>
-          <StickyCTA />
-        </ToastProvider>
-        <Footer />
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Header />
+          <ToastProvider>
+            <main id="main-content" className="min-h-screen w-full" tabIndex={-1}>{children}
+              <FloatingWhatsAppButton />
+            </main>
+            <StickyCTA />
+          </ToastProvider>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

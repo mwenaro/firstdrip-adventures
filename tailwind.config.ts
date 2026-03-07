@@ -9,6 +9,27 @@ export default {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			sans: ["var(--font-body)", "system-ui", "sans-serif"],
+  			display: ["var(--font-display)", "var(--font-body)", "serif"],
+  			mono: ["var(--font-mono)", "monospace"],
+  		},
+  		boxShadow: {
+  			sm: 'var(--shadow-sm)',
+  			md: 'var(--shadow-md)',
+  			lg: 'var(--shadow-lg)',
+  			glow: 'var(--shadow-glow)',
+  		},
+  		transitionTimingFunction: {
+  			safari: 'var(--ease-safari)',
+  			'ease-out-expo': 'var(--ease-out)',
+  		},
+  		transitionDuration: {
+  			fast: 'var(--duration-fast)',
+  			base: 'var(--duration-base)',
+  			slow: 'var(--duration-slow)',
+  			cinematic: 'var(--duration-cinematic)',
+  		},
   		colors: {
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
