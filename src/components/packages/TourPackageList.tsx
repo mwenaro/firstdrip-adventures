@@ -60,7 +60,7 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
         {/* Left: Content Area */}
         <div className="flex-grow p-8 md:p-12">
           <div className="flex items-center gap-3 mb-6">
-            <Badge variant="outline" className="rounded-full px-4 py-1 border-accent/30 text-accent bg-accent/5 font-bold tracking-widest text-[10px] uppercase">
+            <Badge variant="outline" className="rounded-full px-4 py-1 border-primary/30 dark:border-accent/30 text-primary dark:text-accent bg-primary/5 dark:bg-accent/5 font-bold tracking-widest text-[10px] uppercase">
               Boutique Adventure
             </Badge>
             <div className="flex items-center gap-1 text-muted-foreground text-xs">
@@ -69,7 +69,7 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
             </div>
           </div>
 
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-foreground mb-8 leading-tight group-hover:text-accent transition-colors">
+          <h3 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-foreground mb-8 leading-tight group-hover:text-primary dark:group-hover:text-accent transition-colors">
             {title}
           </h3>
 
@@ -80,7 +80,7 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
                 key={tab}
                 onClick={() => setActiveTab(tab as any)}
                 className={`pb-4 text-sm font-bold uppercase tracking-[0.2em] transition-all relative ${
-                  activeTab === tab ? "text-accent" : "text-muted-foreground hover:text-foreground"
+                  activeTab === tab ? "text-primary dark:text-accent" : "text-foreground/80 dark:text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {tab}
@@ -105,9 +105,9 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
               >
                 {itinerary.map((day, dIdx) => (
                   <div key={dIdx} className="relative pl-8 border-l border-border/50 last:border-0 pb-8 last:pb-0">
-                    <div className="absolute left-[-5px] top-0 w-[9px] h-[9px] rounded-full bg-accent" />
+                    <div className="absolute left-[-5px] top-0 w-[9px] h-[9px] rounded-full bg-primary dark:bg-accent" />
                     <h4 className="text-lg font-display font-bold text-foreground mb-3">{day.title}</h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 hover:line-clamp-none transition-all cursor-pointer">
+                    <p className="text-foreground/80 dark:text-muted-foreground text-sm leading-relaxed line-clamp-3 hover:line-clamp-none transition-all cursor-pointer">
                       {day.description}
                     </p>
                   </div>
@@ -123,13 +123,13 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
               >
                 <div>
                   <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-foreground mb-6">
-                    <CheckCircle className="w-4 h-4 text-accent" />
+                    <CheckCircle className="w-4 h-4 text-primary dark:text-accent" />
                     What&apos;s Included
                   </h4>
                   <ul className="space-y-4">
                     {included.slice(0, 6).map((item, iIdx) => (
-                      <li key={iIdx} className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
-                        <span className="text-accent">•</span>
+                      <li key={iIdx} className="flex gap-3 text-sm text-foreground/80 dark:text-muted-foreground leading-relaxed">
+                        <span className="text-primary dark:text-accent">•</span>
                         {item}
                       </li>
                     ))}
@@ -137,10 +137,10 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
                 </div>
                 <div>
                   <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-foreground mb-6">
-                    <Info className="w-4 h-4 text-muted-foreground" />
+                    <Info className="w-4 h-4 text-foreground/80 dark:text-muted-foreground" />
                     Essential Info
                   </h4>
-                  <p className="text-sm text-muted-foreground italic leading-relaxed mb-6">
+                  <p className="text-sm text-foreground/80 dark:text-muted-foreground italic leading-relaxed mb-6">
                     Please note: local flights and personal insurance are typically not included in the base boutique packages.
                   </p>
                   <Button variant="link" className="p-0 text-accent font-bold uppercase tracking-widest text-[10px] items-center gap-2 underline">
@@ -154,20 +154,20 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
         </div>
 
         {/* Right: Summary / CTA Area */}
-        <div className="lg:w-96 bg-accent/5 border-l border-border/50 p-8 md:p-12 flex flex-col justify-center items-center text-center">
-          <Calendar className="w-12 h-12 text-accent/30 mb-8" />
+        <div className="lg:w-96 bg-primary/5 dark:bg-accent/5 border-l border-border/50 p-8 md:p-12 flex flex-col justify-center items-center text-center">
+          <Calendar className="w-12 h-12 text-primary/30 dark:text-accent/30 mb-8" />
           <h4 className="text-xl font-display font-bold text-foreground mb-4">Ready to Begin?</h4>
-          <p className="text-sm text-muted-foreground mb-10 leading-relaxed italic">
+          <p className="text-sm text-foreground/80 dark:text-muted-foreground mb-10 leading-relaxed italic">
             &ldquo;One&apos;s destination is never a place, but a new way of seeing things.&rdquo;
           </p>
           
           <div className="w-full space-y-4">
             <Link href="/booking" className="block w-full">
-              <Button className="w-full h-16 rounded-full bg-accent text-accent-foreground hover:bg-foreground hover:text-white transition-all text-sm font-bold uppercase tracking-[0.2em] shadow-xl hover:shadow-accent/20">
+              <Button className="w-full h-16 rounded-full bg-accent text-white dark:text-accent-foreground hover:bg-foreground hover:text-white transition-all text-sm font-bold uppercase tracking-[0.2em] shadow-xl hover:shadow-accent/20">
                 Book This Journey
               </Button>
             </Link>
-            <Button variant="outline" className="w-full h-16 rounded-full border-accent/20 text-accent hover:bg-accent hover:text-white transition-all text-sm font-bold uppercase tracking-[0.2em]">
+            <Button variant="outline" className="w-full h-16 rounded-full border-primary/30 dark:border-accent/20 text-primary dark:text-accent hover:bg-primary dark:hover:bg-accent hover:text-white transition-all text-sm font-bold uppercase tracking-[0.2em]">
               Request Customization
             </Button>
           </div>
@@ -203,7 +203,7 @@ export const TourPackageList: React.FC<TourPackagesProps> = ({
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-accent font-bold uppercase tracking-widest text-[10px] mb-4"
+              className="text-primary dark:text-accent font-bold uppercase tracking-widest text-[10px] mb-4"
             >
               Exquisite Itineraries
             </motion.div>
@@ -213,14 +213,14 @@ export const TourPackageList: React.FC<TourPackagesProps> = ({
               viewport={{ once: true }}
               className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground"
             >
-              Bespoke <span className="text-accent italic font-normal">Experiences</span>
+              Bespoke <span className="text-primary dark:text-accent italic font-normal">Experiences</span>
             </motion.h2>
           </div>
           <motion.p 
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-muted-foreground text-sm max-w-sm italic text-right md:text-left"
+            className="text-foreground/80 dark:text-muted-foreground text-sm max-w-sm italic text-right md:text-left"
           >
             Meticulously planned pathways through the wild and the serene. Your luxury safari starts here.
           </motion.p>

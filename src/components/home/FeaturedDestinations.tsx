@@ -30,7 +30,7 @@ const featuredDestinations = [
 
 export const FeaturedDestinations: React.FC = () => {
   return (
-    <section className="relative py-24 md:py-32 overflow-hidden bg-background">
+    <section className="relative py-24 md:py-32 overflow-hidden bg-background-alt">
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">

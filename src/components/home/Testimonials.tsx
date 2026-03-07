@@ -34,7 +34,7 @@ export const Testimonials: React.FC = () => {
   const src = (image: string) => (failed[image] ? "/placeholder.svg" : image);
 
   return (
-    <section className="relative py-24 md:py-32 bg-muted/20 overflow-hidden">
+    <section className="relative py-24 md:py-32 bg-background-alt overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] translate-x-1/3 -translate-y-1/3 pointer-events-none" />
       

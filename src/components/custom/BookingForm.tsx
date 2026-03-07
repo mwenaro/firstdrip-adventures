@@ -43,8 +43,8 @@ export interface BookingFormProps {
 }
 
 const FieldLabel = ({ icon: Icon, label }: { icon: any; label: string }) => (
-  <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-2 ml-1">
-    <Icon className="w-3 h-3 text-accent" />
+  <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-foreground/80 dark:text-muted-foreground mb-2 ml-1">
+    <Icon className="w-3 h-3 text-primary dark:text-accent" />
     {label}
   </label>
 );
@@ -163,7 +163,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ destination }) => {
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                className="flex items-center gap-2 text-accent font-bold uppercase tracking-[0.3em] text-[10px] mb-6"
+                className="flex items-center gap-2 text-primary dark:text-accent font-bold uppercase tracking-[0.3em] text-[10px] mb-6"
               >
                 <Compass className="w-4 h-4" />
                 Expedition Reservation
@@ -174,7 +174,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ destination }) => {
                 transition={{ delay: 0.1 }}
                 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-foreground leading-tight"
               >
-                Reserve Your <span className="text-accent italic font-normal">
+                Reserve Your <span className="text-primary dark:text-accent italic font-normal">
                   {destination?.name || "Journey"}
                 </span>
               </motion.h1>
@@ -182,7 +182,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ destination }) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-muted-foreground text-lg mt-6 leading-relaxed italic font-light"
+                className="text-foreground/80 dark:text-muted-foreground text-lg mt-6 leading-relaxed italic font-light"
               >
                 &ldquo;A reservation with FirstDrip is the first brushstroke of your most
                 unforgettable narrative.&rdquo;
@@ -202,8 +202,8 @@ export const BookingForm: React.FC<BookingFormProps> = ({ destination }) => {
                 { icon: CheckCircle2, text: "100% secure, private reservation data" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-4">
-                  <item.icon className="w-5 h-5 text-accent shrink-0" />
-                  <span className="text-sm text-muted-foreground">{item.text}</span>
+                  <item.icon className="w-5 h-5 text-primary dark:text-accent shrink-0" />
+                  <span className="text-sm text-foreground/80 dark:text-muted-foreground">{item.text}</span>
                 </div>
               ))}
             </motion.div>
@@ -223,14 +223,14 @@ export const BookingForm: React.FC<BookingFormProps> = ({ destination }) => {
               <div className="mb-8">
                 <div className="flex justify-between items-center mb-3 px-1">
                   {steps.map((step) => (
-                    <div key={step.id} className={`text-[10px] font-bold uppercase tracking-widest transition-colors ${currentStep >= step.id ? 'text-accent' : 'text-muted-foreground/30'}`}>
+                    <div key={step.id} className={`text-[10px] font-bold uppercase tracking-widest transition-colors ${currentStep >= step.id ? 'text-primary dark:text-accent' : 'text-muted-foreground/30'}`}>
                       {step.id}. <span className="hidden sm:inline-block">{step.title}</span>
                     </div>
                   ))}
                 </div>
                 <div className="h-1.5 bg-background/50 rounded-full overflow-hidden border border-border/50">
                   <motion.div 
-                    className="h-full bg-accent"
+                    className="h-full bg-primary dark:bg-accent"
                     initial={{ width: '0%' }}
                     animate={{ width: `${((currentStep - 1) / 2) * 100}%` }}
                     transition={{ duration: 0.4, ease: "easeInOut" }}
@@ -438,7 +438,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ destination }) => {
                 )}
               </div>
               
-              <p className="text-center text-[10px] text-muted-foreground/50 uppercase tracking-widest mt-6">
+              <p className="text-center text-[10px] text-foreground/40 dark:text-muted-foreground/50 uppercase tracking-widest mt-6">
                 Secure &bull; Private &bull; No commitment until confirmed
               </p>
 

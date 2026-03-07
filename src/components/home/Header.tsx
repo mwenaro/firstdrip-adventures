@@ -40,8 +40,8 @@ export const Header = () => {
           >
             <Compass className="h-6 w-6 shrink-0" aria-hidden />
           </motion.div>
-          <span className="tracking-tight group-hover:text-accent transition-colors">
-            FirstDrip <span className="text-accent">Adventures</span>
+          <span className="tracking-tight group-hover:text-primary dark:group-hover:text-accent transition-colors">
+            FirstDrip <span className="text-primary dark:text-accent">Adventures</span>
           </span>
         </Link>
 
@@ -51,8 +51,8 @@ export const Header = () => {
             <Link
               key={link.href}
               href={link.href}
-              className={`relative py-1 text-sm font-medium tracking-wide hover:text-accent transition-colors ${
-                pathname === link.href ? "text-accent" : "text-foreground/80"
+              className={`relative py-1 text-sm font-medium tracking-wide hover:text-primary dark:hover:text-accent transition-colors ${
+                pathname === link.href ? "text-primary dark:text-accent" : "text-foreground/80"
               }`}
             >
               {link.label}
@@ -69,10 +69,10 @@ export const Header = () => {
             <button
               type="button"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2.5 rounded-full bg-secondary/50 hover:bg-secondary text-foreground hover:text-accent transition-all focus:outline-none focus:ring-2 focus:ring-ring border border-border/30"
+              className="p-2.5 rounded-full bg-secondary/50 hover:bg-secondary text-foreground hover:text-primary dark:hover:text-accent transition-all focus:outline-none focus:ring-2 focus:ring-ring border border-border/30"
               aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             >
-              <Sun className="h-4 w-4 block dark:hidden" />
+              <Sun className="h-4 w-4 block dark:hidden text-foreground" />
               <Moon className="h-4 w-4 hidden dark:block" />
             </button>
 
@@ -129,7 +129,7 @@ export const Header = () => {
                     link.isCTA
                       ? "bg-accent text-accent-foreground mt-4 text-center shadow-lg"
                       : pathname === link.href
-                      ? "bg-accent/10 text-accent font-bold"
+                      ? "bg-accent/10 text-primary dark:text-accent font-bold"
                       : "hover:bg-muted"
                   }`}
                 >

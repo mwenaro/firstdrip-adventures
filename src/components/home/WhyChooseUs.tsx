@@ -34,9 +34,9 @@ export const WhyChooseUs: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-black uppercase tracking-[0.2em] mb-4"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-primary dark:text-accent text-[10px] font-black uppercase tracking-[0.2em] mb-4"
           >
-            <Star className="w-3 h-3 fill-accent" />
+            <Star className="w-3 h-3 fill-primary dark:fill-accent text-primary dark:text-accent" />
             The FirstDrip Standard
           </motion.div>
           <motion.h2 
@@ -45,13 +45,13 @@ export const WhyChooseUs: React.FC = () => {
             viewport={{ once: true }}
             className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6"
           >
-            Crafting Unforgettable <span className="text-accent italic font-normal">Narratives</span>
+            Crafting Unforgettable <span className="text-primary dark:text-accent italic font-normal">Narratives</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-muted-foreground text-lg leading-relaxed italic"
+            className="text-foreground/80 dark:text-muted-foreground text-lg leading-relaxed italic"
           >
             &ldquo;We don&apos;t just book trips; we curate the moments that define a lifetime.&rdquo;
           </motion.p>
@@ -72,12 +72,12 @@ export const WhyChooseUs: React.FC = () => {
                 borderWidth={1.5}
               >
                 <div className="mb-6 p-4 rounded-xl bg-accent/5 w-fit group-hover:bg-accent/10 transition-colors">
-                  <prop.icon className="w-8 h-8 text-accent group-hover:scale-110 transition-transform duration-500" />
+                  <prop.icon className="w-8 h-8 text-primary dark:text-accent group-hover:scale-110 transition-transform duration-500" />
                 </div>
-                <h3 className="text-2xl font-display font-bold mb-4 text-foreground group-hover:text-accent transition-colors">
+                <h3 className="text-2xl font-display font-bold mb-4 text-foreground group-hover:text-primary dark:group-hover:text-accent transition-colors">
                   {prop.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-foreground/80 dark:text-muted-foreground leading-relaxed">
                   {prop.text}
                 </p>
                 <div className="mt-8 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-accent/0 group-hover:text-accent/100 transition-all duration-500">

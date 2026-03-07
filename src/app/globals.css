@@ -8,25 +8,26 @@
 @layer base {
   :root {
     /* ── Palette: Warm Parchment / Acacia Gold ── */
-    --background:       40 28% 97%;       /* Off-white parchment */
-    --foreground:       28 30% 10%;       /* Deep earth */
+    --background:       40 20% 98%;       /* Crisp off-white */
+    --background-alt:   38 15% 94%;       /* Slightly deeper off-white for section breaks */
+    --foreground:       28 40% 8%;        /* Very dark earth */
     --card:             0  0%  100%;
-    --card-foreground:  28 30% 10%;
+    --card-foreground:  28 40% 8%;
     --popover:          0  0%  100%;
-    --popover-foreground: 28 30% 10%;
-    --primary:          28 45% 16%;       /* Dark saddle brown */
-    --primary-foreground: 40 25% 95%;
-    --secondary:        35 20% 91%;       /* Warm linen */
-    --secondary-foreground: 28 35% 14%;
-    --muted:            38 18% 93%;
-    --muted-foreground: 28 14% 42%;
-    --accent:           43 96% 48%;       /* Refined Acacia Gold */
-    --accent-foreground: 28 45% 8%;
+    --popover-foreground: 28 40% 8%;
+    --primary:          28 50% 12%;       /* Deepest saddle brown */
+    --primary-foreground: 40 25% 96%;
+    --secondary:        35 25% 88%;       /* Warm linen */
+    --secondary-foreground: 28 40% 12%;
+    --muted:            38 20% 90%;
+    --muted-foreground: 28 25% 35%;       /* Darker for better contrast */
+    --accent:           38 92% 42%;       /* Deeper gold for light mode legibility */
+    --accent-foreground: 0 0% 100%;
     --destructive:      4  86% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border:           35 22% 86%;
-    --input:            35 22% 86%;
-    --ring:             43 96% 48%;
+    --border:           35 30% 80%;       /* Darker borders */
+    --input:            35 30% 80%;
+    --ring:             38 92% 42%;
     --radius:           0.75rem;
 
     /* ── Extended Palette ── */
@@ -68,6 +69,7 @@
   .dark {
     /* ── Midnight Savanna — rich, high-contrast dark mode ── */
     --background:       26 38% 4%;        /* Near-black earth */
+    --background-alt:   26 30% 6%;        /* Barely lighter earth for section breaks */
     --foreground:       40 18% 95%;       /* Warm off-white */
     --card:             26 32% 7%;        /* Elevated surface */
     --card-foreground:  40 18% 95%;

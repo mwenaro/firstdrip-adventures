@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 
 export const SocialProof: React.FC = () => {
   return (
-    <div className="bg-background border-y border-border/50 py-8 relative overflow-hidden group">
+    <div className="bg-background-alt border-y border-border/50 py-8 relative overflow-hidden group">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
           

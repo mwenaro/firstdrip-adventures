@@ -85,13 +85,13 @@ export const TouristDestinationCard: React.FC<TouristDestinationCardProps> = ({
         </div>
 
         <CardHeader className="p-8 pb-4">
-          <CardTitle className="text-2xl font-display font-bold text-foreground group-hover:text-accent transition-colors">
+          <CardTitle className="text-2xl font-display font-bold text-foreground group-hover:text-primary dark:group-hover:text-accent transition-colors">
             {destination.name}
           </CardTitle>
         </CardHeader>
 
         <CardContent className="px-8 flex-grow">
-          <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3 italic font-light">
+          <p className="text-foreground/80 dark:text-muted-foreground text-sm leading-relaxed line-clamp-3 italic font-light">
             &ldquo;{destination.description}&rdquo;
           </p>
           
@@ -112,12 +112,12 @@ export const TouristDestinationCard: React.FC<TouristDestinationCardProps> = ({
 
         <CardFooter className="p-8 pt-4 flex items-center justify-between gap-4">
           {destination.videos.length > 0 && (
-            <Button variant="ghost" size="sm" className="rounded-full text-accent hover:text-accent hover:bg-accent/10 transition-colors">
+            <Button variant="ghost" size="sm" className="rounded-full text-primary dark:text-accent hover:text-primary dark:hover:text-accent hover:bg-primary/10 dark:hover:bg-accent/10 transition-colors">
               <PlayCircle className="w-4 h-4 mr-2" />
               Visual Tour
             </Button>
           )}
-          <Button variant="outline" className="ml-auto rounded-full px-6 border-accent/20 text-accent hover:bg-accent hover:text-white transition-all text-[10px] font-black uppercase tracking-widest">
+          <Button variant="outline" className="ml-auto rounded-full px-6 border-primary/20 dark:border-accent/20 text-primary dark:text-accent hover:bg-primary dark:hover:bg-accent hover:text-white transition-all text-[10px] font-black uppercase tracking-widest">
             Explore Details
           </Button>
         </CardFooter>
