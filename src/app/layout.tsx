@@ -7,6 +7,7 @@ import { Footer } from "@/components/home/Footer";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { StickyCTA } from "@/components/ui/StickyCTA";
 import { ThemeProvider } from "next-themes";
+import { NextAuthProvider } from "@/components/ui/NextAuthProvider";
 
 const fontDisplay = Cormorant_Garamond({
   variable: "--font-display",
@@ -92,17 +93,19 @@ export default function RootLayout({
         className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} antialiased relative`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <a href="#main-content" className="skip-link">
-            Skip to main content
-          </a>
-          <Header />
-          <ToastProvider>
-            <main id="main-content" className="min-h-screen w-full" tabIndex={-1}>{children}
-              <FloatingWhatsAppButton />
-            </main>
-            <StickyCTA />
-          </ToastProvider>
-          <Footer />
+          <NextAuthProvider>
+            <a href="#main-content" className="skip-link">
+              Skip to main content
+            </a>
+            <Header />
+            <ToastProvider>
+              <main id="main-content" className="min-h-screen w-full" tabIndex={-1}>{children}
+                <FloatingWhatsAppButton />
+              </main>
+              <StickyCTA />
+            </ToastProvider>
+            <Footer />
+          </NextAuthProvider>
         </ThemeProvider>
       </body>
     </html>
