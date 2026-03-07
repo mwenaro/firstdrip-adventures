@@ -54,7 +54,7 @@ export const HeroSearch: React.FC = () => {
           {suggestions.map((s) => (
             <li
               key={s}
-              className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
+              className="px-3 py-2 hover:bg-muted cursor-pointer"
               onClick={() => {
                 setDestination(s);
                 setSuggestions([]);
@@ -95,7 +95,7 @@ export const HeroSearch: React.FC = () => {
         min={1}
       />
 
-      <Button type="submit" className="bg-blue-600 hover:bg-blue-700">Search Packages</Button>
+      <Button type="submit" className="bg-accent text-accent-foreground hover:opacity-90">Search Packages</Button>
       {error && <div className="text-red-500 text-sm mt-2">{error}</div>}
     </form>
   );

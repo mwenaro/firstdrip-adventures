@@ -1,111 +1,145 @@
 "use client";
 
 import { MAIN_NAV_LINKS } from "@/data/nav";
+import { Compass, Moon, Sun, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
+import { motion, AnimatePresence } from "motion/react";
 
 export const Header = () => {
-  const pathname = usePathname(); // Get the current route
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { theme, setTheme } = useTheme();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="bg-blue-900 text-white fixed w-full z-50 left-0 top-0">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
+    <header
+      className={`fixed w-full z-50 left-0 top-0 transition-all duration-500 border-b ${
+        scrolled
+          ? "bg-background/80 backdrop-blur-xl border-border/50 py-3 shadow-lg"
+          : "bg-transparent border-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         <Link
           href="/"
-          className="text-2xl font-bold text-white hover:text-blue-400"
+          className="group flex items-center gap-3 text-2xl font-display font-bold text-foreground transition-all"
         >
-          First Drip Adventures
+          <motion.div
+            animate={{ rotate: scrolled ? 360 : 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
+            className="p-1.5 rounded-full bg-accent text-accent-foreground shadow-md group-hover:scale-110 transition-transform"
+          >
+            <Compass className="h-6 w-6 shrink-0" aria-hidden />
+          </motion.div>
+          <span className="tracking-tight group-hover:text-accent transition-colors">
+            FirstDrip <span className="text-accent">Adventures</span>
+          </span>
         </Link>
 
-        {/* Navigation Links */}
-        <nav className="hidden md:flex space-x-6">
-          {MAIN_NAV_LINKS
-            .filter((link) => !link.isCTA)
-            .map((link) => (
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-8">
+          {MAIN_NAV_LINKS.filter((link) => !link.isCTA).map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`relative py-1 text-sm font-medium tracking-wide hover:text-accent transition-colors ${
+                pathname === link.href ? "text-accent" : "text-foreground/80"
+              }`}
+            >
+              {link.label}
+              {pathname === link.href && (
+                <motion.div
+                  layoutId="header-nav-underline"
+                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-accent rounded-full"
+                />
+              )}
+            </Link>
+          ))}
+
+          <div className="flex items-center gap-4 pl-4 border-l border-border/50">
+            <button
+              type="button"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              className="p-2.5 rounded-full bg-secondary/50 hover:bg-secondary text-foreground hover:text-accent transition-all focus:outline-none focus:ring-2 focus:ring-ring border border-border/30"
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              <Sun className="h-4 w-4 block dark:hidden" />
+              <Moon className="h-4 w-4 hidden dark:block" />
+            </button>
+
+            {MAIN_NAV_LINKS.filter((link) => link.isCTA).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`hover:text-blue-400 ${
-                  pathname === link.href ? "text-blue-300 font-semibold" : ""
-                }`}
+                className="px-6 py-2.5 rounded-full bg-accent text-accent-foreground font-semibold text-sm shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all"
               >
                 {link.label}
               </Link>
             ))}
+          </div>
         </nav>
 
-        {/* Call-to-Action Button */}
-        {MAIN_NAV_LINKS
-          .filter((link) => link.isCTA)
-          .map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`hidden md:inline-block px-4 py-2 rounded transition ${
-                pathname === link.href
-                  ? "bg-blue-600"
-                  : "bg-blue-500 hover:bg-blue-600"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden">
+        {/* Mobile Toggle */}
+        <div className="md:hidden flex items-center gap-3">
           <button
-            className="text-white focus:outline-none"
+            type="button"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="p-2 rounded-full bg-secondary/50 text-foreground"
+            aria-label="Toggle theme"
+          >
+            <Sun className="h-4 w-4 block dark:hidden" />
+            <Moon className="h-4 w-4 hidden dark:block" />
+          </button>
+          <button
+            type="button"
+            className="p-2 rounded-full bg-accent text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring"
             onClick={() => setMobileOpen((s) => !s)}
             aria-label="Toggle menu"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16m-7 6h7"
-              />
-            </svg>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      <div className={`${mobileOpen ? "block" : "hidden"} bg-blue-800 text-white`}>
-        <nav className="flex flex-col space-y-4 py-4 px-6">
-          {MAIN_NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`${
-                link.isCTA
-                  ? `px-4 py-2 rounded transition ${
-                      pathname === link.href
-                        ? "bg-blue-600"
-                        : "bg-blue-500 hover:bg-blue-600"
-                    }`
-                  : `hover:text-blue-400 ${
-                      pathname === link.href ? "text-blue-300 font-semibold" : ""
-                    }`
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-xl border-b border-border shadow-2xl"
+          >
+            <nav className="flex flex-col gap-2 py-8 px-6">
+              {MAIN_NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`py-3 px-4 rounded-xl text-lg font-medium transition-all ${
+                    link.isCTA
+                      ? "bg-accent text-accent-foreground mt-4 text-center shadow-lg"
+                      : pathname === link.href
+                      ? "bg-accent/10 text-accent font-bold"
+                      : "hover:bg-muted"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
-
-// (legacy DOM toggle removed)

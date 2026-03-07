@@ -1,110 +1,116 @@
-'use client'
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram } from "lucide-react";
+"use client";
+
+import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, ArrowUp, Compass, Heart, MessageSquare } from "lucide-react";
 import Link from "next/link";
+import { motion } from "motion/react";
+import { Button } from "../ui/button";
 
 export const Footer: React.FC = () => {
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  
   return (
-    <footer className="bg-gray-900 text-gray-100 py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Company Info */}
-          <div>
-            <h3 className="text-2xl font-bold mb-4">FirstDrip Adventures</h3>
-            <p className="text-gray-400 mb-4">
-              Discover East Africa&apos;s hidden treasures with our expertly curated safaris and custom travel experiences.
+    <footer className="bg-primary text-primary-foreground pt-32 pb-12 relative overflow-hidden border-t border-white/5">
+      {/* Background Decoration */}
+      <div className="absolute top-0 left-1/4 w-[1000px] h-[1000px] bg-accent/5 rounded-full blur-[150px] -translate-y-1/2 pointer-events-none" />
+      
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 mb-24">
+          
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-8">
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="w-12 h-12 rounded-2xl bg-accent flex items-center justify-center text-accent-foreground group-hover:rotate-[360deg] transition-transform duration-1000">
+                <Compass className="w-7 h-7" />
+              </div>
+              <span className="text-3xl font-display font-bold tracking-tight">
+                FirstDrip <span className="text-accent italic font-normal">Adventures</span>
+              </span>
+            </Link>
+            <p className="text-primary-foreground/60 text-lg leading-relaxed font-light italic">
+              &ldquo;We don&apos;t just show you Africa; we help you experience its soul through hand-crafted, boutique adventures.&rdquo;
             </p>
-            <p className="text-sm text-gray-500">Your journey begins with us.</p>
+            <div className="flex gap-4">
+              {[Facebook, Instagram, Twitter].map((Icon, i) => (
+                <Link key={i} href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-accent-foreground transition-all duration-300">
+                  <Icon className="w-5 h-5" />
+                </Link>
+              ))}
+            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-xl font-semibold mb-4">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/packages" className="hover:text-blue-400">
-                  Explore Packages
-                </Link>
-              </li>
-              <li>
-                <Link href="/custom-trip" className="hover:text-blue-400">
-                  Plan a Custom Trip
-                </Link>
-              </li>
-              <li>
-                <Link href="/testimonials" className="hover:text-blue-400">
-                  Testimonials
-                </Link>
-              </li>
-              <li>
-                <Link href="/about-us" className="hover:text-blue-400">
-                  About Us
-                </Link>
-              </li>
+          {/* Links Columns */}
+          <div className="lg:col-span-2 space-y-6">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Experiences</h4>
+            <ul className="space-y-4">
+              {["Luxury Safaris", "Coastal Paradises", "Cultural Immersions", "Private Expeditions"].map((item) => (
+                <li key={item}>
+                  <Link href="/packages" className="text-primary-foreground/70 hover:text-accent transition-colors text-sm font-medium">
+                    {item}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact Details */}
-          <div>
-            <h4 className="text-xl font-semibold mb-4">Contact Us</h4>
-            <ul className="space-y-3">
-              <li className="flex items-center">
-                <Mail className="w-5 h-5 text-blue-400 mr-2" />
-                <Link href="mailto:info@firstdripadventures.co.ke" className="hover:text-blue-400">
-                  info@firstdripadventures.co.ke
-                </Link>
-              </li>
-              <li className="flex items-center">
-                <Phone className="w-5 h-5 text-blue-400 mr-2" />
-                <Link href="tel:+254123456789" className="hover:text-blue-400">
-                  +254 (0) 123 456 789
-                </Link>
-              </li>
-              <li className="flex items-center">
-                <MapPin className="w-5 h-5 text-blue-400 mr-2" />
-                <span>Diani Beach, Kenya</span>
-              </li>
+          <div className="lg:col-span-2 space-y-6">
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">The Studio</h4>
+            <ul className="space-y-4">
+              {["Our Narrative", "Bespoke Planning", "Impact & Ethics", "Contact Concierge"].map((item) => (
+                <li key={item}>
+                  <Link href="/about-us" className="text-primary-foreground/70 hover:text-accent transition-colors text-sm font-medium">
+                    {item}
+                  </Link>
+                </li>
+              ))}
             </ul>
+          </div>
+
+          {/* Contact Column */}
+          <div className="lg:col-span-4 space-y-8">
+            <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-8 rounded-3xl space-y-6">
+              <h4 className="text-xl font-display font-bold text-white flex items-center gap-2">
+                <MessageSquare className="w-5 h-5 text-accent" />
+                Start a Conversation
+              </h4>
+              <p className="text-primary-foreground/60 text-sm leading-relaxed">
+                Connect with our travel designers to begin crafting your bespoke East African narrative.
+              </p>
+              <div className="space-y-4 pt-4">
+                <Link href="mailto:concierge@firstdrip.com" className="flex items-center gap-3 text-sm hover:text-accent transition-colors">
+                  <Mail className="w-4 h-4 text-accent" />
+                  concierge@firstdrip.com
+                </Link>
+                <Link href="tel:+254712345678" className="flex items-center gap-3 text-sm hover:text-accent transition-colors">
+                  <Phone className="w-4 h-4 text-accent" />
+                  +254 (0) 712 345 678
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-700 mt-8 pt-8">
-          <div className="flex justify-between items-center flex-wrap">
-            {/* Social Media */}
-            <div className="flex space-x-4">
-              <Link
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-blue-400"
-              >
-                <Facebook className="w-6 h-6" />
-              </Link>
-              <Link
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-blue-400"
-              >
-                <Twitter className="w-6 h-6" />
-              </Link>
-              <Link
-                href="https://instagram.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-blue-400"
-              >
-                <Instagram className="w-6 h-6" />
-              </Link>
-            </div>
-
-            {/* Copyright */}
-            <p className="text-sm text-gray-500 mt-4 md:mt-0">
-              © {new Date().getFullYear()} FirstDrip Adventures. All Rights Reserved.
-            </p>
+        {/* Bottom Bar */}
+        <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="flex items-center gap-8 text-[10px] uppercase font-bold tracking-widest text-primary-foreground/40">
+            <span>© {new Date().getFullYear()} FirstDrip Adventures</span>
+            <Link href="/privacy" className="hover:text-accent">Privacy Philosophy</Link>
+            <Link href="/terms" className="hover:text-accent">Terms of Engagement</Link>
+          </div>
+          
+          <div className="flex items-center gap-4">
+             <button
+              onClick={scrollToTop}
+              className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-primary transition-all group"
+            >
+              <ArrowUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform" />
+            </button>
+            <span className="text-[10px] font-black uppercase tracking-widest text-primary-foreground/40 hidden md:block">Back to horizon</span>
           </div>
         </div>
       </div>
+      
+      {/* Decorative Savanna Line */}
+      <div className="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
     </footer>
   );
 };

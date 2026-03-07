@@ -1,134 +1,132 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
-import { Card, CardContent } from "@/components/ui/card";
-import { MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+
+import { MapPin, ChevronRight, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { MagicCard } from "@/components/ui/magic-card";
+import { motion } from "motion/react";
+import Link from "next/link";
 
 const featuredDestinations = [
   {
     name: "Maasai Mara",
-    description: "Witness the incredible Great Migration",
-    image: "/featured-tours/masai-mara-great-migration.jpg",
+    description: "Witness the breathtaking Great Migration and encounter the Big Five in their natural habitat.",
+    image: "/revamp/hero-safari.png",
+    accent: "#EAB308",
   },
   {
     name: "Zanzibar Archipelago",
-    description: "Explore pristine beaches and rich Swahili culture",
-    image: "/featured-tours/zanzibar-archipelago.jpg",
+    description: "Surrender to the allure of turquoise waters, white sands, and ancient Swahili spice trade history.",
+    image: "/revamp/zanzibar.png",
+    accent: "#06B6D4",
   },
   {
     name: "Serengeti National Park",
-    description: "Unparalleled wildlife and breathtaking landscapes",
-    image: "/featured-tours/serengeti-national-park.jpg",
-  },
-  {
-    name: "Ngorongoro Crater",
-    description: "A UNESCO World Heritage site teeming with diverse wildlife",
-    image: "/featured-tours/ngorongoro-crater.jpg",
-  },
-  {
-    name: "Amboseli National Park",
-    description: "Iconic views of Mount Kilimanjaro and large elephant herds",
-    image: "/featured-tours/amboseli-national-park.jpg",
-  },
-  {
-    name: "Lake Nakuru",
-    description: "Famous for its flamingo populations and diverse birdlife",
-    image: "/featured-tours/lake-nakuru.jpg",
+    description: "Explore the endless plains where the circle of life unfolds in its most raw and majestic form.",
+    image: "/revamp/serengeti.png",
+    accent: "#F97316",
   },
 ];
 
 export const FeaturedDestinations: React.FC = () => {
-  const [startIndex, setStartIndex] = useState(0);
-
-  const handleNext = useCallback(() => {
-    setStartIndex((prev) => (prev + 1) % (featuredDestinations.length - 2));
-  }, []);
-
-  const handlePrev = useCallback(() => {
-    setStartIndex((prev) =>
-      prev === 0 ? featuredDestinations.length - 3 : prev - 1
-    );
-  }, []);
-
-  useEffect(() => {
-    // Auto-scroll every 30 seconds
-    const autoScrollInterval = setInterval(handleNext, 30000);
-    return () => clearInterval(autoScrollInterval);
-  }, [handleNext]);
-
   return (
-    <div className="container mx-auto py-6  md:py-16 px-4">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold text-gray-900">
-          Featured Destinations
-        </h2>
-        <p className="text-gray-600 mt-4">
-          Discover East Africa&lsquo;s Most Iconic Locations
-        </p>
-      </div>
-
-      <div className="w-full relative flex items-center justify-center">
-        {/* Previous Button */}
-        <Button
-          variant="outline"
-          size="icon"
-          className="absolute left-0 z-10"
-          onClick={handlePrev}
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </Button>
-
-        {/* Destination Cards */}
-        <div className="mx-auto w-11/12 flex space-x-4 md:justify-around overflow-hidden">
-          {featuredDestinations
-            .slice(startIndex, startIndex + 3)
-            .map((dest, index) => (
-              <Card
-                key={index}
-                className="w-1/3 min-w-80 hover:shadow-xl transition-all flex-shrink-0"
-              >
-                <Image
-                  width={100}
-                  height={100}
-                  src={dest.image}
-                  alt={dest.name}
-                  className="w-full h-64 object-cover rounded-t-lg"
-                />
-                <CardContent className="p-6">
-                  <div className="flex items-center mb-4">
-                    <MapPin className="mr-2 text-blue-500" />
-                    <h3 className="text-2xl font-semibold">{dest.name}</h3>
-                  </div>
-                  <p className="text-gray-600">{dest.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+    <section className="relative py-24 md:py-32 overflow-hidden bg-background">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-6">
+          <div className="max-w-2xl">
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="flex items-center gap-2 text-accent font-bold uppercase tracking-widest text-xs mb-4"
+            >
+              <Compass className="w-4 h-4" />
+              Iconic East Africa
+            </motion.div>
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4"
+            >
+              Curated <span className="text-accent italic font-normal">Destinations</span>
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-muted-foreground text-lg leading-relaxed"
+            >
+              From the vast golden savannas of the Mara to the whisper-soft sands of the Swahili coast, 
+              we bring you the most exclusive encounters in East Africa.
+            </motion.p>
+          </div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
+            <Link href="/destinations">
+              <Button variant="outline" className="rounded-full px-8 py-6 border-accent/20 text-accent hover:bg-accent hover:text-white transition-all group">
+                View All Destinations
+                <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
 
-        {/* Next Button */}
-        <Button
-          variant="outline"
-          size="icon"
-          className="absolute right-0 z-10"
-          onClick={handleNext}
-        >
-          <ChevronRight className="h-6 w-6" />
-        </Button>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredDestinations.map((dest, index) => (
+            <motion.div
+              key={dest.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.8 }}
+            >
+              <MagicCard
+                className="group flex flex-col h-full bg-card/50 backdrop-blur-sm border-border/50 overflow-hidden cursor-pointer"
+                gradientColor={dest.accent + "20"}
+                gradientFrom={dest.accent}
+                gradientTo="#EAB308"
+              >
+                <div className="relative h-72 w-full overflow-hidden">
+                  <Image
+                    src={dest.image}
+                    alt={dest.name}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 text-white">
+                    <MapPin className="w-4 h-4 text-accent" />
+                    <span className="text-sm font-bold tracking-wider uppercase">{dest.name}</span>
+                  </div>
+                </div>
+                <div className="p-8 flex flex-col flex-grow">
+                  <h3 className="text-2xl font-display font-bold mb-3 group-hover:text-accent transition-colors">
+                    {dest.name}
+                  </h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow italic">
+                    &ldquo;{dest.description}&rdquo;
+                  </p>
+                  <div className="flex items-center justify-between pt-6 border-t border-border/50 mt-auto">
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-foreground/40">Travel Boutique</span>
+                    <div className="w-8 h-8 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all">
+                      <ChevronRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+              </MagicCard>
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      {/* Navigation Dots */}
-      <div className="flex justify-center mt-6 space-x-2">
-        {featuredDestinations.slice(0, -2).map((_, index) => (
-          <button
-            key={index}
-            className={`h-2 w-2 rounded-full ${
-              index === startIndex ? "bg-blue-600" : "bg-gray-300"
-            }`}
-            onClick={() => setStartIndex(index)}
-          />
-        ))}
-      </div>
-    </div>
+      {/* Background Decoration */}
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px] pointer-events-none" />
+    </section>
   );
 };
+
