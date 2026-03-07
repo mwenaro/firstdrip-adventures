@@ -9,11 +9,23 @@ if (!cached) {
 }
 
 function getDbURI(dbname: string) {
-  const user = encodeURIComponent(process.env.NEXT_PUBLIC_MONGODB_USER || "");
-  const pwd = encodeURIComponent(process.env.NEXT_PUBLIC_MONGODB_PWD || "");
+  const user = process.env.NEXT_PUBLIC_MONGODB_USER;
+  const pwd = process.env.NEXT_PUBLIC_MONGODB_PWD;
   const MONGO_DB_URI_DEV = `mongodb://127.0.0.1:27017/${dbname}?retryWrites=true&w=majority`;
-  const LIVE_URI = `mongodb+srv://${user}:${pwd}@cluster0.2f29nts.mongodb.net/${dbname}?retryWrites=true&w=majority`;
   const ENV = process.env.NODE_ENV || "development";
+
+  // If credentials are missing in production/build environment, return local DB or a dummy to avoid MongoParseError
+  if (!user || !pwd) {
+    if (ENV === "production") {
+      console.warn("MongoDB credentials missing. Falling back to local/development URI to avoid build error.");
+    }
+    return MONGO_DB_URI_DEV;
+  }
+
+  const encodedUser = encodeURIComponent(user);
+  const encodedPwd = encodeURIComponent(pwd);
+  const LIVE_URI = `mongodb+srv://${encodedUser}:${encodedPwd}@cluster0.2f29nts.mongodb.net/${dbname}?retryWrites=true&w=majority`;
+
   // Use local MongoDB when not in production to avoid attempting Atlas auth during local development.
   if (ENV === "production") {
     return LIVE_URI;

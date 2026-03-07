@@ -11,6 +11,7 @@ export type TourPackage = {
   itinerary: Day[];
   included: string[];
   excluded: string[];
+  image?: string;
 };
 
 export const tourPackages: TourPackage[] = [
@@ -38,6 +39,7 @@ export const tourPackages: TourPackage[] = [
           "Free morning for beach activities or spa treatments. Return to Mombasa via ferry with lunch stop at Nyali Beach. Airport/hotel drop-off by 3PM.",
       },
     ],
+    image: "/featured-tours/zanzibar-archipelago.jpg",
     included: [
       "Mombasa airport/hotel pickup",
       "2 nights at Diani beachfront resort",
@@ -83,6 +85,7 @@ export const tourPackages: TourPackage[] = [
           "Morning at leisure. Return to Mombasa with stop at Nyali Beach for lunch. Airport/hotel drop-off by 4PM.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1574068411311-5d98877583e7?q=80&w=2072&auto=format&fit=crop",
     included: [
       "Mombasa hotel/airport pickup",
       "3 nights Watamu accommodation",
@@ -116,6 +119,7 @@ export const tourPackages: TourPackage[] = [
           "Morning beach activities or mangrove kayaking. Return to Mombasa by noon. Airport drop-off or optional city extension.",
       },
     ],
+    image: "/featured-tours/zanzibar-archipelago.jpg",
     included: [
       "Private island stay",
       "All boat transfers",
@@ -166,6 +170,7 @@ export const tourPackages: TourPackage[] = [
           "Morning flight back to Mombasa. Connect to international flights or beach extension.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1523429391038-f14f1659714a?q=80&w=2070&auto=format&fit=crop",
     included: [
       "Mombasa-Lamu roundtrip flights",
       "4 nights Lamu accommodation",
@@ -206,6 +211,7 @@ export const tourPackages: TourPackage[] = [
           "Early morning bush breakfast. Final game drive before returning to Mombasa by 2PM.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2068&auto=format&fit=crop",
     included: ["Park fees", "All meals", "Game drives", "Lodge accommodation"],
     excluded: ["Drinks", "Tips", "Balloon safari ($450)"],
   },
@@ -239,6 +245,7 @@ export const tourPackages: TourPackage[] = [
           "Sunrise photography session. Return via Emali route (6hrs).",
       },
     ],
+    image: "/featured-tours/amboseli-national-park.jpg",
     included: ["All park fees", "Lodge stays", "Professional guide"],
     excluded: ["Gratuities", "Personal items"],
   },
@@ -275,6 +282,7 @@ export const tourPackages: TourPackage[] = [
         description: "Final morning drive. Fly back to Mombasa by noon.",
       },
     ],
+    image: "/featured-tours/masai-mara-great-migration.jpg",
     included: ["Return flights", "All meals", "Game drives"],
     excluded: ["Balloon ride ($480)", "Visa fees"],
   },
@@ -314,6 +322,7 @@ export const tourPackages: TourPackage[] = [
         description: "Fly back from Nairobi.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1547471080-7cb2ac647081?q=80&w=2065&auto=format&fit=crop",
     included: ["Domestic flights", "All park fees"],
     excluded: ["International flights", "Travel insurance"],
   },
@@ -334,6 +343,7 @@ export const tourPackages: TourPackage[] = [
         description: "Morning safari for sable antelope. Return by 3PM.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?q=80&w=2071&auto=format&fit=crop",
     included: ["Park fees", "Guided walks"],
     excluded: ["Spa treatments"],
   },
@@ -378,6 +388,7 @@ export const tourPackages: TourPackage[] = [
         description: "Morning drive back.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1493962853295-0fd70327578a?q=80&w=2070&auto=format&fit=crop",
     included: ["All transport", "Accommodation"],
     excluded: ["Balloon ride", "Personal expenses"],
   },
@@ -402,6 +413,7 @@ export const tourPackages: TourPackage[] = [
         description: "Walking safari before returning.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=2072&auto=format&fit=crop",
     included: ["Bike rental", "Boat ride"],
     excluded: ["Train tickets", "Tips"],
   },
@@ -432,6 +444,7 @@ export const tourPackages: TourPackage[] = [
           "Pre-dawn summit attempt (Point Lenana). Descend to Nairobi.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?q=80&w=2076&auto=format&fit=crop",
     included: ["Park fees", "Mountain gear"],
     excluded: ["Personal porter ($20/day)", "Flights"],
   },
@@ -466,6 +479,7 @@ export const tourPackages: TourPackage[] = [
         description: "Fly back via Nairobi.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=2070&auto=format&fit=crop",
     included: ["Charter flights", "Luxury lodges"],
     excluded: ["Premium drinks", "Spa services"],
   },
@@ -486,6 +500,7 @@ export const tourPackages: TourPackage[] = [
         description: "Game drive with city skyline views. Evening flight back.",
       },
     ],
+    image: "https://images.unsplash.com/photo-1614272186985-e10f13a0e633?q=80&w=2071&auto=format&fit=crop",
     included: ["Park entry", "Train tickets"],
     excluded: ["Lunch at Carnivore ($50)"],
   },

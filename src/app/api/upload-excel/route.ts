@@ -1,4 +1,4 @@
-import { ExcelService } from "@/contollers/ExcelService";
+import { ExcelService } from "@/controllers/ExcelService";
 import { NextResponse } from "next/server";
 
 

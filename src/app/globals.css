@@ -2,82 +2,368 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
+/* ============================================================
+   DESIGN TOKENS — Luxury Safari Design System
+   ============================================================ */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    /* ── Palette: Warm Parchment / Acacia Gold ── */
+    --background:       40 20% 98%;       /* Crisp off-white */
+    --background-alt:   38 15% 94%;       /* Slightly deeper off-white for section breaks */
+    --foreground:       28 40% 8%;        /* Very dark earth */
+    --card:             0  0%  100%;
+    --card-foreground:  28 40% 8%;
+    --popover:          0  0%  100%;
+    --popover-foreground: 28 40% 8%;
+    --primary:          28 50% 12%;       /* Deepest saddle brown */
+    --primary-foreground: 40 25% 96%;
+    --secondary:        35 25% 88%;       /* Warm linen */
+    --secondary-foreground: 28 40% 12%;
+    --muted:            38 20% 90%;
+    --muted-foreground: 28 25% 35%;       /* Darker for better contrast */
+    --accent:           38 92% 42%;       /* Deeper gold for light mode legibility */
+    --accent-foreground: 0 0% 100%;
+    --destructive:      4  86% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
+    --border:           35 30% 80%;       /* Darker borders */
+    --input:            35 30% 80%;
+    --ring:             38 92% 42%;
+    --radius:           0.75rem;
+
+    /* ── Extended Palette ── */
+    --success:          152 50% 30%;
+    --success-foreground: 40 20% 96%;
+    --warning:          38 92% 48%;
+    --warning-foreground: 28 45% 8%;
+
+    /* ── Typography Scale ── */
+    --leading-tight:    1.2;
+    --leading-normal:   1.6;
+    --leading-relaxed:  1.8;
+    --tracking-display: -0.03em;
+    --tracking-tight:   -0.01em;
+
+    /* ── Shadows (semantic) ── */
+    --shadow-sm:  0 1px 3px 0 hsl(28 30% 10% / 0.06), 0 1px 2px -1px hsl(28 30% 10% / 0.04);
+    --shadow-md:  0 4px 16px -2px hsl(28 30% 10% / 0.08), 0 2px 6px -2px hsl(28 30% 10% / 0.04);
+    --shadow-lg:  0 12px 40px -4px hsl(28 30% 10% / 0.12), 0 4px 12px -2px hsl(28 30% 10% / 0.06);
+    --shadow-glow: 0 0 0 1px hsl(43 96% 48% / 0.2), 0 8px 32px -4px hsl(43 96% 48% / 0.15);
+
+    /* ── Motion ── */
+    --ease-safari:      cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out:      cubic-bezier(0.4, 0, 0.2, 1);
+    --duration-fast:    150ms;
+    --duration-base:    300ms;
+    --duration-slow:    600ms;
+    --duration-cinematic: 1200ms;
+
+    /* Chart colors — Safari Palette */
+    --chart-1: 43 96% 48%;   /* Gold */
+    --chart-2: 152 45% 30%;  /* Acacia Green */
+    --chart-3: 18 60% 44%;   /* Terracotta */
+    --chart-4: 200 40% 38%;  /* River Blue */
+    --chart-5: 45 32% 24%;   /* Safari Brown */
   }
+
   .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+    /* ── Midnight Savanna — rich, high-contrast dark mode ── */
+    --background:       26 38% 4%;        /* Near-black earth */
+    --background-alt:   26 30% 6%;        /* Barely lighter earth for section breaks */
+    --foreground:       40 18% 95%;       /* Warm off-white */
+    --card:             26 32% 7%;        /* Elevated surface */
+    --card-foreground:  40 18% 95%;
+    --popover:          26 32% 8%;
+    --popover-foreground: 40 18% 95%;
+    --primary:          43 96% 52%;       /* Gold primary in dark */
+    --primary-foreground: 26 38% 5%;
+    --secondary:        26 22% 12%;
+    --secondary-foreground: 40 18% 90%;
+    --muted:            26 28% 10%;
+    --muted-foreground: 35 14% 62%;
+    --accent:           43 92% 50%;       /* Slightly cooled gold */
+    --accent-foreground: 26 38% 5%;
+    --destructive:      4 68% 32%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --border:           26 22% 16%;
+    --input:            26 22% 16%;
+    --ring:             43 92% 50%;
+
+    --shadow-sm:  0 1px 3px 0 hsl(0 0% 0% / 0.3), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
+    --shadow-md:  0 4px 16px -2px hsl(0 0% 0% / 0.4), 0 2px 6px -2px hsl(0 0% 0% / 0.3);
+    --shadow-lg:  0 12px 40px -4px hsl(0 0% 0% / 0.6), 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 0 1px hsl(43 92% 50% / 0.25), 0 8px 32px -4px hsl(43 92% 50% / 0.2);
   }
 }
 
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
 @layer base {
-  * {
-    @apply border-border;
+  *, *::before, *::after {
+    @apply border-border box-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: var(--leading-normal);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Typography Rhythm ── */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+
+  p, li {
+    text-wrap: pretty;
+    max-width: 72ch;
+  }
+
+  /* ── Text Selection ── */
+  ::selection {
+    background-color: hsl(var(--accent) / 0.25);
+    color: hsl(var(--accent-foreground));
+  }
+  ::-moz-selection {
+    background-color: hsl(var(--accent) / 0.25);
+    color: hsl(var(--accent-foreground));
+  }
+
+  /* ── Elegant Scrollbar (Webkit) ── */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    transition: background 300ms;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent) / 0.6);
+  }
+
+  /* ── Focus Ring (Accessible) ── */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    @apply outline-none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+  }
+
+  /* ── Page Padding Offset for Fixed Header ── */
+  main > section:first-child:not(.hero-no-offset),
+  .page-top-offset {
+    scroll-margin-top: 80px;
   }
 }
 
-/* Add to your globals.css */
-.success-animation {
-  animation: bounce 1s ease-in-out;
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+@layer utilities {
+  /* ── Gradient Presets ── */
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(43 96% 48%), hsl(38 92% 60%));
+  }
+  .gradient-earth {
+    background: linear-gradient(135deg, hsl(28 45% 16%), hsl(20 38% 24%));
+  }
+  .gradient-savanna {
+    background: linear-gradient(to bottom, hsl(40 28% 97%), hsl(38 18% 93%));
+  }
+  .gradient-midnight {
+    background: linear-gradient(to bottom, hsl(26 38% 4%), hsl(26 28% 8%));
+  }
+
+  /* ── Text Gradient ── */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(43 96% 48%), hsl(38 92% 70%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Glass Effect ── */
+  .glass {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  .glass-dark {
+    background: hsl(0 0% 0% / 0.4);
+    backdrop-filter: blur(20px) saturate(1.2);
+    -webkit-backdrop-filter: blur(20px) saturate(1.2);
+    border: 1px solid hsl(var(--border) / 0.2);
+  }
+
+  /* ── Glow Utilities ── */
+  .glow-accent {
+    box-shadow: var(--shadow-glow);
+  }
+  .glow-hover:hover {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* ── Cinematic Transition ── */
+  .transition-cinematic {
+    transition: all var(--duration-cinematic) var(--ease-safari);
+  }
+  .transition-smooth {
+    transition: all var(--duration-slow) var(--ease-out);
+  }
+
+  /* ── Fluid Typography ── */
+  .text-hero {
+    font-size: clamp(2.5rem, 6vw + 1rem, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+  .text-section-title {
+    font-size: clamp(2rem, 4vw + 0.75rem, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── Decorative Divider ── */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--accent) / 0.4), transparent);
+  }
 }
 
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-  40% {transform: translateY(-20px);}
-  60% {transform: translateY(-10px);}
+/* ============================================================
+   ANIMATION
+   ============================================================ */
+.success-animation {
+  animation: bounce-soft 0.8s var(--ease-out);
+}
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  40%       { transform: translateY(-16px); }
+  60%       { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   SKIP LINK (Accessibility)
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1.25rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+}
+
+/* ============================================================
+   COMPONENT-LEVEL POLISH
+   ============================================================ */
+
+/* Date Picker — integrate with theme */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+.react-datepicker-popper {
+  z-index: 50;
+}
+.react-datepicker {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: hsl(var(--popover));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.react-datepicker__header {
+  background: hsl(var(--muted));
+  border-bottom: 1px solid hsl(var(--border));
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name {
+  color: hsl(var(--foreground));
+}
+.react-datepicker__day {
+  color: hsl(var(--foreground));
+  border-radius: calc(var(--radius) - 2px);
+}
+.react-datepicker__day:hover,
+.react-datepicker__day--keyboard-selected {
+  background: hsl(var(--accent) / 0.15);
+  color: hsl(var(--accent-foreground));
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--selected:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+  font-weight: 700;
+}
+
+/* Phone Input — integrate with theme */
+.PhoneInput {
+  gap: 0.5rem;
+}
+.PhoneInputCountry {
+  border-right: 1px solid hsl(var(--border));
+  padding-right: 0.5rem;
+}
+.PhoneInputInput {
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 1rem;
 }

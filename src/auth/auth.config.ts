@@ -1,4 +1,4 @@
-import { userService } from "@/contollers/UserService";
+import { userService } from "@/controllers/UserService";
 import { pwdConfirm } from "@/libs/bcrypt/passord";
 import CredentialProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
