@@ -33,7 +33,7 @@ const fallbackImages = [
 ];
 
 const TourPackage: React.FC<ITourPackage & { index: number }> = ({ 
-  title, included, excluded, itinerary, index 
+  title, included, excluded, itinerary, index, image 
 }) => {
   const [activeTab, setActiveTab] = useState<"itinerary" | "details">("itinerary");
 
@@ -48,7 +48,7 @@ const TourPackage: React.FC<ITourPackage & { index: number }> = ({
       {/* Dynamic Hero Image for Package */}
       <div className="relative h-64 md:h-80 w-full overflow-hidden border-b border-border/50 shrink-0">
         <Image 
-          src={fallbackImages[index % fallbackImages.length]} 
+          src={image || fallbackImages[index % fallbackImages.length]} 
           alt={title} 
           fill 
           className="object-cover transition-transform duration-1000 group-hover:scale-105" 

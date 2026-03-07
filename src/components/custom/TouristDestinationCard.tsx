@@ -20,13 +20,13 @@ interface TouristDestinationCardProps {
 }
 
 const fallbackImages = [
+  "https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=2000&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1581852015102-1424930b5814?q=80&w=2070&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1520116468816-95b69f847357?q=80&w=2070&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2068&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1547471080-7cb2ac647081?q=80&w=2065&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?q=80&w=2071&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1493962853295-0fd70327578a?q=80&w=2070&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1521651201144-634f700b36ef?q=80&w=2070&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1523429391038-f14f1659714a?q=80&w=2070&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1510940507204-63c87029676e?q=80&w=2070&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1523805009345-7448845a9e53?q=80&w=2072&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1534133499103-bede546193b2?q=80&w=2072&auto=format&fit=crop",
 ];
 
 export const TouristDestinationCard: React.FC<TouristDestinationCardProps> = ({

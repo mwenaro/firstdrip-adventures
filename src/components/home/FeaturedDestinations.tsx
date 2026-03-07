@@ -11,19 +11,19 @@ const featuredDestinations = [
   {
     name: "Maasai Mara",
     description: "Witness the breathtaking Great Migration and encounter the Big Five in their natural habitat.",
-    image: "/revamp/hero-safari.png",
+    image: "/featured-tours/masai-mara-great-migration.jpg",
     accent: "#EAB308",
   },
   {
     name: "Zanzibar Archipelago",
     description: "Surrender to the allure of turquoise waters, white sands, and ancient Swahili spice trade history.",
-    image: "/revamp/zanzibar.png",
+    image: "/featured-tours/zanzibar-archipelago.jpg",
     accent: "#06B6D4",
   },
   {
     name: "Serengeti National Park",
     description: "Explore the endless plains where the circle of life unfolds in its most raw and majestic form.",
-    image: "/revamp/serengeti.png",
+    image: "/featured-tours/serengeti-national-park.jpg",
     accent: "#F97316",
   },
 ];

@@ -37,7 +37,7 @@ export default function ContactPage() {
     <main className="min-h-screen bg-background">
       {/* Cinematic Hero Section */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1547471080-7cb2ac647081?q=80&w=2065&auto=format&fit=crop')] bg-cover bg-center bg-no-repeat">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center bg-no-repeat">
           <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
         </div>
         
@@ -200,7 +200,7 @@ export default function ContactPage() {
                 {/* Google Map Implementation */}
                 <div className="h-[350px] w-full grayscale contrast-125 opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-1000">
                   <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15954.764516336336!2d36.7026364!3d-1.3415951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f05634e565985%3A0xc6cb5a1f6888ef39!2sKaren%20Office%20Park!5e0!3m2!1sen!2ske!4v1709848384211!5m2!1sen!2ske" 
+                    src="https://maps.google.com/maps?q=-4.322222,39.575001&z=14&output=embed" 
                     width="100%" 
                     height="100%" 
                     style={{ border: 0 }} 
