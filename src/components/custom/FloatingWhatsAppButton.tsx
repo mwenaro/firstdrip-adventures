@@ -25,13 +25,14 @@ export function FloatingWhatsAppButton() {
 
   return (
     <div
-      // className="z-50 fixed bottom-8 right-8 bg-green-500 p-4 rounded-full shadow-lg cursor-pointer hover:bg-green-600 transition-all"
-      className="z-50 fixed bottom-8 right-8  rounded-full shadow-lg cursor-pointer transition-all"
-
+      className="z-50 fixed bottom-20 right-6 md:bottom-8 md:right-8 w-12 h-12 rounded-full bg-[#25D366] shadow-lg cursor-pointer transition-all hover:scale-105 focus:outline-none focus:ring-2 focus:ring-ring flex items-center justify-center"
       onClick={handleClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => e.key === "Enter" && handleClick()}
+      aria-label="Chat on WhatsApp"
     >
-      {/* <MessageCircle className="text-white" size={32} /> */}
-      <SocialIcon className="text-white w-full h-full text-3xl" url="https://www.whatsapp.com/" />
+      <SocialIcon className="w-7 h-7" url="https://www.whatsapp.com/" />
     </div>
   );
 }
